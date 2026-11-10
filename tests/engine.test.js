@@ -1,0 +1,22 @@
+const fs = require('fs'), vm = require('vm');
+const ctx = { console, Date, Math, JSON, String, Number, Object, Array, Set, isNaN, localStorage: { s:{}, getItem(k){return this.s[k]||null}, setItem(k,v){this.s[k]=v}, removeItem(k){delete this.s[k]} } };
+vm.createContext(ctx);
+for (const f of ['rules','data','store']) vm.runInContext(fs.readFileSync('/home/claude/app/js/'+f+'.js','utf8').replace(/^const (SundayRules|SEED|Store) =/m,'var $1 =').replace(/\nconst (SEED|Store|SundayRules) =/g,'\nvar $1 ='), ctx);
+const { Store, SundayRules: R } = ctx; const db = Store.load();
+const L = t => R.localizeTerm(t, db.ingredients, db.ingredient_variants), out=(k,v)=>console.log(String(k).padEnd(12), v);
+out('counts', `recipes ${db.recipes.length} (${db.recipes.filter(r=>r.status==='Published').length} published, ${db.recipes.filter(r=>r.status==='Submitted').length} submitted, ${db.recipes.filter(r=>r.status==='Returned').length} returned) searches ${db.search_log.length} saves ${db.saved_recipes.length}`);
+['chadon beni','shado beni','shadon benni','shadow bean','bhaji','okra','saffron','kingfish'].forEach(t=>{const m=L(t); out('LOCAL',`${t} -> ${m.status} ${m.ingredient?m.ingredient.local_name:''} ${m.via||''} ${m.suggestion?'suggest '+m.suggestion.local_name:''}`)});
+const b = ['chicken','pigeon peas','shado beni'].map(t=>L(t).ingredient.ingredient_id);
+out('SRCH_01', R.searchByIngredients(db,b,{},'match').slice(0,4).map(r=>`${r.title} ${r.match.score}% (${r.match.matchedCount}/${r.match.coreCount})`).join(' | '));
+const b6 = ['chicken','rice','pigeon peas','coconut milk','shadon beni','pimento'].map(t=>L(t).ingredient.ingredient_id);
+out('figma6', R.searchByIngredients(db,b6,{},'match').slice(0,5).map(r=>`${r.title} ${r.match.score}%`).join(' | '));
+out('CONV_01', JSON.stringify(R.convertQuantity(2,'cup','i_flour','metric',db.unit_conversions)));
+out('imperial', JSON.stringify([R.convertQuantity(900,'g','i_chicken','imperial',db.unit_conversions), R.convertQuantity(400,'ml','i_coconut_milk','imperial',db.unit_conversions)].map(c=>R.formatQty(c.qty,c.unit)+' '+c.unit)));
+['u_asha','u_devon','u_leela','u_creator','u_joel','u_nisha'].forEach(u=>{const t=R.creatorTotals(db,u); out('ELIG',u+' '+JSON.stringify(t)+' '+R.isEligible(t))});
+[[2026,10,1],[2026,10,9],[2026,11,3],[2026,11,4],[2026,11,20]].forEach(([y,m,d])=>{const s=R.seasonalFeature(db,new Date(y,m,d)); out('season',`${y}-${m+1}-${d} ${s.mode} ${s.rule} ${s.occasion?s.occasion.name:''} ${s.recipes.map(r=>r.title).join(', ')}`)});
+out('flags', db.recipes.filter(r=>r.flags.length).map(r=>r.title+': '+r.flags.map(f=>f.label).join('; ')).join(' | '));
+out('modsum', JSON.stringify(R.moderationSummary(db,'2026-11-01','2026-11-09')));
+// E3
+let r = Store.moderate('u_admin','r_duck','Published'); out('E3 blocked', JSON.stringify(r));
+Store.resolveFlag('r_duck',0,true,'u_admin'); r = Store.moderate('u_admin','r_duck','Published'); out('E3 pub', JSON.stringify(r)+' '+JSON.stringify(R.creatorTotals(db,'u_creator')));
+['r_coconutbake','r_figpie','r_pone'].forEach(id=>r=Store.toggleSave('u_homecook',id)); out('E3 saves', JSON.stringify(r)+' eligible: '+R.eligibleCreators(db).map(x=>x.user.full_name).join(', '));
