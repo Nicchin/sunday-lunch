@@ -1,0 +1,3427 @@
+{
+ "version": 1,
+ "updated": "2026-11-21",
+ "source": "Recipes adapted from the Naparima Girls' High School Cookbook (dish and ingredients only). Descriptions and methods are written in original wording.",
+ "ingredients": [
+  {
+   "id": "chicken",
+   "name": "chicken",
+   "international": "chicken",
+   "category": "Meat and poultry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "chicken pieces",
+    "chicken breast",
+    "chicken thighs"
+   ]
+  },
+  {
+   "id": "duck",
+   "name": "duck",
+   "international": "duck",
+   "category": "Meat and poultry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "duck meat"
+   ]
+  },
+  {
+   "id": "goat",
+   "name": "goat",
+   "international": "goat meat",
+   "category": "Meat and poultry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "goat meat",
+    "curry goat"
+   ]
+  },
+  {
+   "id": "ham",
+   "name": "ham",
+   "international": "ham",
+   "category": "Meat and poultry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "christmas ham",
+    "smoked ham"
+   ]
+  },
+  {
+   "id": "salted_beef",
+   "name": "salted beef",
+   "international": "salt cured beef",
+   "category": "Meat and poultry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "salt beef",
+    "pig tail",
+    "pigtail",
+    "salted pork"
+   ]
+  },
+  {
+   "id": "crab",
+   "name": "crab",
+   "international": "blue crab",
+   "category": "Fish and seafood",
+   "allergen": "shellfish",
+   "restricted": false,
+   "variants": [
+    "crabs",
+    "blue crab",
+    "land crab"
+   ]
+  },
+  {
+   "id": "saltfish",
+   "name": "saltfish",
+   "international": "salted cod",
+   "category": "Fish and seafood",
+   "allergen": "fish",
+   "restricted": false,
+   "variants": [
+    "salt fish",
+    "salted fish",
+    "salted cod",
+    "codfish",
+    "bacalao"
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "fish",
+   "international": "white fish",
+   "category": "Fish and seafood",
+   "allergen": "fish",
+   "restricted": false,
+   "variants": [
+    "kingfish",
+    "carite",
+    "red fish",
+    "snapper",
+    "fish steaks"
+   ]
+  },
+  {
+   "id": "pigeon_peas",
+   "name": "pigeon peas",
+   "international": "pigeon peas",
+   "category": "Peas and beans",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "pigeon pea",
+    "gungo peas",
+    "gandules",
+    "green pigeon peas"
+   ]
+  },
+  {
+   "id": "channa",
+   "name": "channa",
+   "international": "chickpeas",
+   "category": "Peas and beans",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "chickpeas",
+    "chick peas",
+    "chana",
+    "garbanzo beans",
+    "garbanzo"
+   ]
+  },
+  {
+   "id": "split_peas",
+   "name": "split peas",
+   "international": "yellow split peas",
+   "category": "Peas and beans",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "dhal",
+    "dal",
+    "daal",
+    "yellow split peas"
+   ]
+  },
+  {
+   "id": "dasheen_bush",
+   "name": "dasheen bush",
+   "international": "taro leaves",
+   "category": "Greens",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "dasheen leaves",
+    "taro leaves",
+    "callaloo bush",
+    "callaloo leaves"
+   ]
+  },
+  {
+   "id": "ochro",
+   "name": "ochro",
+   "international": "okra",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "okra",
+    "okro",
+    "ochroes",
+    "ocro",
+    "ladies fingers"
+   ]
+  },
+  {
+   "id": "pumpkin",
+   "name": "pumpkin",
+   "international": "calabaza squash",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "calabaza",
+    "west indian pumpkin"
+   ]
+  },
+  {
+   "id": "green_fig",
+   "name": "green fig",
+   "international": "green banana",
+   "category": "Ground provisions",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "green banana",
+    "cooking banana",
+    "green figs",
+    "green bananas"
+   ]
+  },
+  {
+   "id": "cassava",
+   "name": "cassava",
+   "international": "sweet cassava",
+   "category": "Ground provisions",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "yuca",
+    "manioc",
+    "sweet cassava"
+   ]
+  },
+  {
+   "id": "bitter_cassava",
+   "name": "bitter cassava",
+   "international": "bitter cassava",
+   "category": "Ground provisions",
+   "allergen": null,
+   "restricted": true,
+   "variants": [
+    "bitter manioc"
+   ]
+  },
+  {
+   "id": "dasheen",
+   "name": "dasheen",
+   "international": "taro root",
+   "category": "Ground provisions",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "taro",
+    "dasheen root"
+   ]
+  },
+  {
+   "id": "eddoes",
+   "name": "eddoes",
+   "international": "eddo",
+   "category": "Ground provisions",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "eddo",
+    "eddoe"
+   ]
+  },
+  {
+   "id": "potato",
+   "name": "potatoes",
+   "international": "potato",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "potato",
+    "aloo",
+    "english potato"
+   ]
+  },
+  {
+   "id": "corn",
+   "name": "corn",
+   "international": "sweet corn",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "corn on the cob",
+    "corn cob",
+    "maize"
+   ]
+  },
+  {
+   "id": "sorrel",
+   "name": "sorrel",
+   "international": "roselle",
+   "category": "Fruit",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "roselle",
+    "hibiscus",
+    "sorrel petals",
+    "flor de jamaica"
+   ]
+  },
+  {
+   "id": "coconut",
+   "name": "coconut",
+   "international": "grated coconut",
+   "category": "Fruit",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "dry coconut",
+    "grated coconut",
+    "fresh coconut"
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "coconut milk",
+   "international": "coconut milk",
+   "category": "Fruit",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "coconut cream",
+    "cocoanut milk"
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "lime",
+   "international": "lime",
+   "category": "Fruit",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "limes",
+    "lime juice",
+    "lime peel"
+   ]
+  },
+  {
+   "id": "tomato",
+   "name": "tomato",
+   "international": "tomato",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "tomatoes"
+   ]
+  },
+  {
+   "id": "carrot",
+   "name": "carrot",
+   "international": "carrot",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "carrots"
+   ]
+  },
+  {
+   "id": "onion",
+   "name": "onion",
+   "international": "onion",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "onions"
+   ]
+  },
+  {
+   "id": "sweet_pepper",
+   "name": "sweet pepper",
+   "international": "bell pepper",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "bell pepper",
+    "sweet peppers",
+    "capsicum"
+   ]
+  },
+  {
+   "id": "pimento",
+   "name": "pimento",
+   "international": "seasoning pepper",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "seasoning pepper",
+    "pimiento",
+    "pimento pepper",
+    "pimento peppers",
+    "seasoning peppers"
+   ]
+  },
+  {
+   "id": "hot_pepper",
+   "name": "hot pepper",
+   "international": "scotch bonnet pepper",
+   "category": "Vegetables",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "scotch bonnet",
+    "scorpion pepper",
+    "congo pepper",
+    "habanero",
+    "moruga"
+   ]
+  },
+  {
+   "id": "shadon_beni",
+   "name": "shadon beni",
+   "international": "culantro",
+   "category": "Herbs and seasoning",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "shado beni",
+    "chadon beni",
+    "culantro",
+    "chandon beni",
+    "chado beni",
+    "bandhania",
+    "spirit weed"
+   ]
+  },
+  {
+   "id": "chive",
+   "name": "chive",
+   "international": "chives",
+   "category": "Herbs and seasoning",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "chives",
+    "scallion",
+    "scallions",
+    "green onion",
+    "spring onion"
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "thyme",
+   "international": "thyme",
+   "category": "Herbs and seasoning",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "fine thyme",
+    "french thyme"
+   ]
+  },
+  {
+   "id": "green_seasoning",
+   "name": "green seasoning",
+   "international": "herb seasoning blend",
+   "category": "Herbs and seasoning",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "trini green seasoning"
+   ]
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "international": "garlic",
+   "category": "Herbs and seasoning",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "garlic cloves"
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "ginger",
+   "international": "ginger root",
+   "category": "Herbs and seasoning",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "ginger root",
+    "fresh ginger"
+   ]
+  },
+  {
+   "id": "geera",
+   "name": "geera",
+   "international": "cumin",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "cumin",
+    "jeera",
+    "jira",
+    "cumin seeds",
+    "roasted geera"
+   ]
+  },
+  {
+   "id": "curry_powder",
+   "name": "curry powder",
+   "international": "curry powder",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "curry",
+    "trini curry"
+   ]
+  },
+  {
+   "id": "masala",
+   "name": "masala",
+   "international": "garam masala",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "garam masala",
+    "massala"
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "saffron",
+   "international": "turmeric",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "turmeric",
+    "haldi",
+    "tumeric"
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "elychee",
+   "international": "cardamom",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "cardamom",
+    "elaichi",
+    "elachi"
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "cinnamon",
+   "international": "cinnamon",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "cinnamon stick",
+    "spice stick"
+   ]
+  },
+  {
+   "id": "cloves",
+   "name": "cloves",
+   "international": "cloves",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "whole cloves",
+    "clove"
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "name": "nutmeg",
+   "international": "nutmeg",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "grated nutmeg"
+   ]
+  },
+  {
+   "id": "mixed_spice",
+   "name": "mixed spice",
+   "international": "mixed spice",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "allspice",
+    "spice mix"
+   ]
+  },
+  {
+   "id": "bitters",
+   "name": "aromatic bitters",
+   "international": "aromatic bitters",
+   "category": "Spices",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "bitters",
+    "angostura"
+   ]
+  },
+  {
+   "id": "rum",
+   "name": "rum",
+   "international": "white rum",
+   "category": "Alcohol",
+   "allergen": null,
+   "restricted": true,
+   "variants": [
+    "white rum",
+    "puncheon rum",
+    "bush rum",
+    "babash",
+    "dark rum"
+   ]
+  },
+  {
+   "id": "flour",
+   "name": "flour",
+   "international": "all purpose flour",
+   "category": "Baking",
+   "allergen": "gluten",
+   "restricted": false,
+   "variants": [
+    "all purpose flour",
+    "plain flour",
+    "wheat flour"
+   ]
+  },
+  {
+   "id": "macaroni",
+   "name": "macaroni",
+   "international": "elbow macaroni",
+   "category": "Baking",
+   "allergen": "gluten",
+   "restricted": false,
+   "variants": [
+    "elbow macaroni",
+    "pasta"
+   ]
+  },
+  {
+   "id": "cheese",
+   "name": "cheese",
+   "international": "cheddar cheese",
+   "category": "Dairy and eggs",
+   "allergen": "milk",
+   "restricted": false,
+   "variants": [
+    "cheddar",
+    "grated cheese",
+    "cheddar cheese"
+   ]
+  },
+  {
+   "id": "evaporated_milk",
+   "name": "evaporated milk",
+   "international": "evaporated milk",
+   "category": "Dairy and eggs",
+   "allergen": "milk",
+   "restricted": false,
+   "variants": [
+    "carnation milk",
+    "tin milk"
+   ]
+  },
+  {
+   "id": "condensed_milk",
+   "name": "condensed milk",
+   "international": "sweetened condensed milk",
+   "category": "Dairy and eggs",
+   "allergen": "milk",
+   "restricted": false,
+   "variants": [
+    "sweetened condensed milk"
+   ]
+  },
+  {
+   "id": "milk",
+   "name": "milk",
+   "international": "milk",
+   "category": "Dairy and eggs",
+   "allergen": "milk",
+   "restricted": false,
+   "variants": [
+    "fresh milk"
+   ]
+  },
+  {
+   "id": "butter",
+   "name": "butter",
+   "international": "butter",
+   "category": "Dairy and eggs",
+   "allergen": "milk",
+   "restricted": false,
+   "variants": [
+    "salted butter"
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "ghee",
+   "international": "clarified butter",
+   "category": "Dairy and eggs",
+   "allergen": "milk",
+   "restricted": false,
+   "variants": [
+    "clarified butter"
+   ]
+  },
+  {
+   "id": "eggs",
+   "name": "eggs",
+   "international": "eggs",
+   "category": "Dairy and eggs",
+   "allergen": "eggs",
+   "restricted": false,
+   "variants": [
+    "egg"
+   ]
+  },
+  {
+   "id": "raisins",
+   "name": "raisins",
+   "international": "raisins",
+   "category": "Baking",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "currants",
+    "raisin"
+   ]
+  },
+  {
+   "id": "yeast",
+   "name": "yeast",
+   "international": "dry yeast",
+   "category": "Baking",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "dry yeast",
+    "instant yeast"
+   ]
+  },
+  {
+   "id": "baking_powder",
+   "name": "baking powder",
+   "international": "baking powder",
+   "category": "Baking",
+   "allergen": null,
+   "restricted": false,
+   "variants": []
+  },
+  {
+   "id": "vanilla",
+   "name": "vanilla essence",
+   "international": "vanilla extract",
+   "category": "Baking",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "vanilla",
+    "vanilla extract"
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": "mustard",
+   "international": "mustard",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "prepared mustard",
+    "dry mustard"
+   ]
+  },
+  {
+   "id": "pineapple_juice",
+   "name": "pineapple juice",
+   "international": "pineapple juice",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "pine juice"
+   ]
+  },
+  {
+   "id": "rice",
+   "name": "rice",
+   "international": "parboiled rice",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "parboiled rice",
+    "white rice"
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "vegetable oil",
+   "international": "vegetable oil",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "oil",
+    "cooking oil"
+   ]
+  },
+  {
+   "id": "sugar",
+   "name": "sugar",
+   "international": "granulated sugar",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "white sugar",
+    "granulated sugar"
+   ]
+  },
+  {
+   "id": "brown_sugar",
+   "name": "brown sugar",
+   "international": "brown sugar",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": []
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "international": "salt",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": []
+  },
+  {
+   "id": "black_pepper",
+   "name": "black pepper",
+   "international": "black pepper",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": [
+    "pepper"
+   ]
+  },
+  {
+   "id": "white_pepper",
+   "name": "white pepper",
+   "international": "white pepper",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": []
+  },
+  {
+   "id": "water",
+   "name": "water",
+   "international": "water",
+   "category": "Pantry",
+   "allergen": null,
+   "restricted": false,
+   "variants": []
+  }
+ ],
+ "occasions": [
+  {
+   "id": "sunday",
+   "name": "Sunday lunch",
+   "kind": "weekly",
+   "date": null,
+   "title": "Sunday lunch",
+   "description": "The weekly pot that brings everybody home."
+  },
+  {
+   "id": "family",
+   "name": "Family gathering",
+   "kind": "anytime",
+   "date": null,
+   "title": "Family gathering",
+   "description": "Big pots for birthdays, christenings and limes."
+  },
+  {
+   "id": "divali",
+   "name": "Divali",
+   "kind": "dated",
+   "date": "2026-11-08",
+   "title": "A night of Lights!",
+   "description": "Pass the roti, share the curry channa and leave room for a little kurma."
+  },
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "kind": "dated",
+   "date": "2026-12-25",
+   "title": "Parang, pastelles and a full table",
+   "description": "Get the sorrel steeping and the ham in the oven. Christmas is coming."
+  },
+  {
+   "id": "oldyear",
+   "name": "Old Year's Night",
+   "kind": "dated",
+   "date": "2026-12-31",
+   "title": "One more pot before midnight",
+   "description": "Cook something to share while you wait for the fireworks."
+  },
+  {
+   "id": "carnival",
+   "name": "Carnival",
+   "kind": "dated",
+   "date": "2027-02-08",
+   "title": "Fuel for the road",
+   "description": "Corn soup, accra and everything you need after a long day on the road."
+  },
+  {
+   "id": "eid",
+   "name": "Eid ul Fitr",
+   "kind": "dated",
+   "date": "2027-03-10",
+   "title": "Eid Mubarak",
+   "description": "Sweet and savoury dishes to share with family and neighbours."
+  },
+  {
+   "id": "easter",
+   "name": "Easter",
+   "kind": "dated",
+   "date": "2027-03-26",
+   "title": "Good Friday to Easter Monday",
+   "description": "Buljol, buns and a lighter table for the long weekend."
+  },
+  {
+   "id": "emancipation",
+   "name": "Emancipation Day",
+   "kind": "dated",
+   "date": "2027-08-01",
+   "title": "Food that remembers",
+   "description": "Callaloo, sancoche and ground provision, the way it has always been cooked."
+  },
+  {
+   "id": "independence",
+   "name": "Independence Day",
+   "kind": "dated",
+   "date": "2027-08-31",
+   "title": "A red, white and black table",
+   "description": "A pelau big enough for the whole street."
+  }
+ ],
+ "conversions": [
+  {
+   "ingredient": null,
+   "from": "g",
+   "to": "oz",
+   "factor": 0.03527
+  },
+  {
+   "ingredient": null,
+   "from": "kg",
+   "to": "oz",
+   "factor": 35.27
+  },
+  {
+   "ingredient": null,
+   "from": "ml",
+   "to": "fl oz",
+   "factor": 0.0338
+  },
+  {
+   "ingredient": null,
+   "from": "l",
+   "to": "fl oz",
+   "factor": 33.81
+  },
+  {
+   "ingredient": null,
+   "from": "cup",
+   "to": "ml",
+   "factor": 250
+  },
+  {
+   "ingredient": null,
+   "from": "tbsp",
+   "to": "ml",
+   "factor": 15
+  },
+  {
+   "ingredient": null,
+   "from": "tsp",
+   "to": "ml",
+   "factor": 5
+  },
+  {
+   "ingredient": null,
+   "from": "oz",
+   "to": "g",
+   "factor": 28.35
+  },
+  {
+   "ingredient": null,
+   "from": "lb",
+   "to": "g",
+   "factor": 454
+  },
+  {
+   "ingredient": null,
+   "from": "fl oz",
+   "to": "ml",
+   "factor": 29.6
+  },
+  {
+   "ingredient": "flour",
+   "from": "cup",
+   "to": "g",
+   "factor": 125
+  },
+  {
+   "ingredient": "rice",
+   "from": "cup",
+   "to": "g",
+   "factor": 200
+  },
+  {
+   "ingredient": "sugar",
+   "from": "cup",
+   "to": "g",
+   "factor": 200
+  },
+  {
+   "ingredient": "brown_sugar",
+   "from": "cup",
+   "to": "g",
+   "factor": 220
+  },
+  {
+   "ingredient": "cheese",
+   "from": "cup",
+   "to": "g",
+   "factor": 100
+  },
+  {
+   "ingredient": "pigeon_peas",
+   "from": "cup",
+   "to": "g",
+   "factor": 170
+  },
+  {
+   "ingredient": "channa",
+   "from": "cup",
+   "to": "g",
+   "factor": 180
+  },
+  {
+   "ingredient": "split_peas",
+   "from": "cup",
+   "to": "g",
+   "factor": 200
+  },
+  {
+   "ingredient": "butter",
+   "from": "tbsp",
+   "to": "g",
+   "factor": 14
+  },
+  {
+   "ingredient": "coconut",
+   "from": "cup",
+   "to": "g",
+   "factor": 80
+  },
+  {
+   "ingredient": "raisins",
+   "from": "cup",
+   "to": "g",
+   "factor": 150
+  }
+ ],
+ "recipes": [
+  {
+   "id": "pelau",
+   "title": "Sunday Chicken Pelau",
+   "tagline": "One pot · A Trini Sunday favourite",
+   "description": "Chicken browned just right with pigeon peas and coconut rice for a pelau worth gathering round.",
+   "category": "One-pot favourites",
+   "creator": {
+    "name": "Asha Baptiste",
+    "verified": true,
+    "location": "San Fernando"
+   },
+   "prepMins": 15,
+   "cookMins": 40,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 38,
+   "photo": "pelau",
+   "allergens": [],
+   "dietary": "Contains coconut. Check packaged ingredients and avoid cross-contact if cooking for someone with an allergy.",
+   "tip": "Every family has their own pelau. We like ours a little moist. Let the sugar get its colour, but never leave the pot unattended.",
+   "storage": "Cool leftovers promptly. Refrigerate within 2 hours and enjoy within 3 days; reheat until steaming hot.",
+   "published": "2026-06-14",
+   "occasions": [
+    "sunday",
+    "family",
+    "independence",
+    "oldyear"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "chicken",
+     "qty": 900,
+     "unit": "g",
+     "note": "cut into pieces",
+     "household": "6–8 pieces",
+     "core": true
+    },
+    {
+     "ingredient": "rice",
+     "qty": 400,
+     "unit": "g",
+     "note": "uncooked",
+     "household": "2 cups",
+     "core": true
+    },
+    {
+     "ingredient": "pigeon_peas",
+     "qty": 300,
+     "unit": "g",
+     "note": "cooked & drained",
+     "household": "1½ cups",
+     "core": true
+    },
+    {
+     "ingredient": "coconut_milk",
+     "qty": 400,
+     "unit": "ml",
+     "note": "",
+     "household": "1 tin",
+     "core": true
+    },
+    {
+     "ingredient": "shadon_beni",
+     "qty": 10,
+     "unit": "g",
+     "note": "chopped",
+     "household": "6 leaves",
+     "core": true
+    },
+    {
+     "ingredient": "pimento",
+     "qty": 40,
+     "unit": "g",
+     "note": "chopped",
+     "household": "4 peppers",
+     "core": true
+    },
+    {
+     "ingredient": "brown_sugar",
+     "qty": 25,
+     "unit": "g",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 30,
+     "unit": "ml",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 500,
+     "unit": "ml",
+     "note": "",
+     "household": "2 cups + 2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "salt",
+     "qty": 6,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "black_pepper",
+     "qty": 1,
+     "unit": "g",
+     "note": "",
+     "household": "½ tsp",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Season the chicken",
+     "text": "Pat the chicken dry. Toss with half the shadon beni, pimento, salt and black pepper. Leave for 15 minutes while you rinse the rice and drain the pigeon peas."
+    },
+    {
+     "title": "Brown the sugar",
+     "text": "Warm the oil in a heavy pot over medium heat. Add the brown sugar and let it melt to a deep amber, about 2–3 minutes. Watch closely; if it turns black, start again."
+    },
+    {
+     "title": "Build that pelau colour",
+     "text": "Carefully add the chicken; the caramel may splutter. Turn to coat every piece. Cook for 8 minutes, stirring occasionally, until the outside is well browned."
+    },
+    {
+     "title": "Add the rice and peas",
+     "text": "Stir in the rice and pigeon peas. Add coconut milk and water, scraping up the caramel from the bottom. Bring to a gentle boil and taste the liquid for seasoning."
+    },
+    {
+     "title": "Let the pot do the work",
+     "text": "Cover, reduce the heat to low and cook for 25 minutes, until the liquid is absorbed and rice is tender. Check the thickest piece of chicken reaches 74°C / 165°F. Add a splash of water only if the rice is still firm."
+    },
+    {
+     "title": "Rest, fluff and share",
+     "text": "Take the pot off the heat. Keep covered for 5 minutes, then fluff gently with a fork. Finish with the remaining shadon beni. Serve warm with cucumber salad and a little pepper sauce on the side."
+    }
+   ]
+  },
+  {
+   "id": "callaloo",
+   "title": "Callaloo",
+   "tagline": "Soup pot · A Sunday must-have",
+   "description": "Dasheen bush, ochro and pumpkin simmered down in coconut milk with crab, then swizzled smooth.",
+   "category": "One-pot favourites",
+   "creator": {
+    "name": "Asha Baptiste",
+    "verified": true,
+    "location": "San Fernando"
+   },
+   "prepMins": 15,
+   "cookMins": 25,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 27,
+   "photo": "callaloo",
+   "allergens": [
+    "shellfish",
+    "milk"
+   ],
+   "dietary": "Contains crab and butter. Leave out the crab for a meat-free pot.",
+   "tip": "Swizzle it, don't drown it. Callaloo should coat the back of a spoon.",
+   "storage": "Keeps 2 days in the fridge. Reheat gently and add a splash of water.",
+   "published": "2026-06-21",
+   "occasions": [
+    "sunday",
+    "emancipation"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "dasheen_bush",
+     "qty": 450,
+     "unit": "g",
+     "note": "stems peeled, chopped",
+     "household": "1 bundle",
+     "core": true
+    },
+    {
+     "ingredient": "ochro",
+     "qty": 150,
+     "unit": "g",
+     "note": "sliced",
+     "household": "8 ochroes",
+     "core": true
+    },
+    {
+     "ingredient": "pumpkin",
+     "qty": 200,
+     "unit": "g",
+     "note": "diced",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "coconut_milk",
+     "qty": 400,
+     "unit": "ml",
+     "note": "",
+     "household": "1 tin",
+     "core": true
+    },
+    {
+     "ingredient": "shadon_beni",
+     "qty": 6,
+     "unit": "g",
+     "note": "chopped",
+     "household": "3 leaves",
+     "core": true
+    },
+    {
+     "ingredient": "pimento",
+     "qty": 20,
+     "unit": "g",
+     "note": "chopped",
+     "household": "2 peppers",
+     "core": true
+    },
+    {
+     "ingredient": "crab",
+     "qty": 2,
+     "unit": "whole",
+     "note": "cleaned and broken in pieces",
+     "household": "2 crabs",
+     "core": false
+    },
+    {
+     "ingredient": "onion",
+     "qty": 150,
+     "unit": "g",
+     "note": "chopped",
+     "household": "1 medium",
+     "core": false
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 10,
+     "unit": "g",
+     "note": "crushed",
+     "household": "3 cloves",
+     "core": false
+    },
+    {
+     "ingredient": "butter",
+     "qty": 15,
+     "unit": "g",
+     "note": "",
+     "household": "1 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 500,
+     "unit": "ml",
+     "note": "",
+     "household": "2 cups",
+     "core": false
+    },
+    {
+     "ingredient": "hot_pepper",
+     "qty": 1,
+     "unit": "whole",
+     "note": "left whole",
+     "household": "1 pepper",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Clean the greens",
+     "text": "Strip the tough skin from the dasheen bush stems and chop the leaves. Slice the ochro and dice the pumpkin."
+    },
+    {
+     "title": "Build the pot",
+     "text": "Put the greens, ochro, pumpkin, onion, garlic, pimento and shadon beni into a large pot. Lay the crab on top and pour in the coconut milk and water."
+    },
+    {
+     "title": "Simmer it down",
+     "text": "Bring to a boil, then cover and simmer for 25 minutes until the leaves are fully soft and the pumpkin breaks apart. Keep the hot pepper whole so it does not burst."
+    },
+    {
+     "title": "Swizzle smooth",
+     "text": "Lift out the crab and hot pepper. Swizzle or blend the pot until smooth, then stir in the butter and return the crab."
+    }
+   ]
+  },
+  {
+   "id": "sorrel",
+   "title": "Sorrel Drink",
+   "tagline": "Christmas drink · Make it ahead",
+   "description": "Deep red sorrel steeped overnight with cinnamon, cloves and ginger. A Christmas fridge staple.",
+   "category": "Drinks & sweets",
+   "creator": {
+    "name": "Asha Baptiste",
+    "verified": true,
+    "location": "San Fernando"
+   },
+   "prepMins": 10,
+   "cookMins": 20,
+   "timeNote": " + steeping",
+   "servings": 6,
+   "saves": 31,
+   "photo": "sorrel",
+   "allergens": [],
+   "dietary": "No major allergens declared.",
+   "tip": "Steep it overnight. Rushing sorrel gives you colour but not flavour.",
+   "storage": "Keeps 2 weeks bottled in the fridge.",
+   "published": "2026-07-02",
+   "occasions": [
+    "christmas",
+    "oldyear"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "sorrel",
+     "qty": 450,
+     "unit": "g",
+     "note": "petals removed from the seed",
+     "household": "1 lb",
+     "core": true
+    },
+    {
+     "ingredient": "water",
+     "qty": 3,
+     "unit": "l",
+     "note": "",
+     "household": "12 cups",
+     "core": false
+    },
+    {
+     "ingredient": "cinnamon",
+     "qty": 1,
+     "unit": "whole",
+     "note": "",
+     "household": "1 stick",
+     "core": true
+    },
+    {
+     "ingredient": "cloves",
+     "qty": 12,
+     "unit": "whole",
+     "note": "",
+     "household": "12 cloves",
+     "core": true
+    },
+    {
+     "ingredient": "ginger",
+     "qty": 20,
+     "unit": "g",
+     "note": "grated",
+     "household": "1 tbsp",
+     "core": true
+    },
+    {
+     "ingredient": "sugar",
+     "qty": 400,
+     "unit": "g",
+     "note": "or to taste",
+     "household": "2 cups",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Prepare the sorrel",
+     "text": "Wash the sorrel and pull the red petals away from the seed pods."
+    },
+    {
+     "title": "Spice the water",
+     "text": "Boil the water with the cinnamon, cloves and ginger for five minutes."
+    },
+    {
+     "title": "Add the petals",
+     "text": "Add the petals, cover and boil for two minutes more."
+    },
+    {
+     "title": "Let it steep",
+     "text": "Turn off the heat and leave the pot covered overnight."
+    },
+    {
+     "title": "Strain and sweeten",
+     "text": "Strain, sweeten to taste and bottle. Serve over ice."
+    }
+   ]
+  },
+  {
+   "id": "ham",
+   "title": "Baked Ham with Mustard Glaze",
+   "tagline": "Christmas table · Centrepiece",
+   "description": "A Christmas ham studded with cloves and finished with a sweet mustard glaze.",
+   "category": "Bakes & roasts",
+   "creator": {
+    "name": "Asha Baptiste",
+    "verified": true,
+    "location": "San Fernando"
+   },
+   "prepMins": 15,
+   "cookMins": 140,
+   "timeNote": "",
+   "servings": 15,
+   "saves": 14,
+   "photo": null,
+   "allergens": [],
+   "dietary": "Check the ham label for added ingredients.",
+   "tip": "Score the fat in diamonds so the glaze has somewhere to sit.",
+   "storage": "Slice and refrigerate within 2 hours. Keeps 4 days.",
+   "published": "2026-08-09",
+   "occasions": [
+    "christmas"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "ham",
+     "qty": 2.3,
+     "unit": "kg",
+     "note": "thawed",
+     "household": "5 lb ham",
+     "core": true
+    },
+    {
+     "ingredient": "cloves",
+     "qty": 20,
+     "unit": "whole",
+     "note": "",
+     "household": "20 cloves",
+     "core": true
+    },
+    {
+     "ingredient": "brown_sugar",
+     "qty": 110,
+     "unit": "g",
+     "note": "",
+     "household": "½ cup",
+     "core": false
+    },
+    {
+     "ingredient": "mustard",
+     "qty": 15,
+     "unit": "g",
+     "note": "prepared",
+     "household": "1 tbsp",
+     "core": true
+    },
+    {
+     "ingredient": "pineapple_juice",
+     "qty": 30,
+     "unit": "ml",
+     "note": "",
+     "household": "2 tbsp",
+     "core": true
+    }
+   ],
+   "steps": [
+    {
+     "title": "Bake the ham",
+     "text": "Place the ham skin side up in a roasting pan and bake at 165°C / 325°F for about two hours."
+    },
+    {
+     "title": "Score and stud",
+     "text": "Peel away the skin, score the fat into diamonds and press a clove into each one."
+    },
+    {
+     "title": "Glaze",
+     "text": "Mix the brown sugar, mustard and pineapple juice. Brush over the ham and bake 20 to 30 minutes more, basting twice."
+    },
+    {
+     "title": "Rest",
+     "text": "Rest the ham for 15 minutes before slicing."
+    }
+   ]
+  },
+  {
+   "id": "stewpeas",
+   "title": "Stewed Pigeon Peas",
+   "tagline": "Side pot · Christmas table",
+   "description": "Fresh pigeon peas stewed with pumpkin and coconut milk for the Christmas table.",
+   "category": "Sides & provisions",
+   "creator": {
+    "name": "Asha Baptiste",
+    "verified": true,
+    "location": "San Fernando"
+   },
+   "prepMins": 10,
+   "cookMins": 35,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 9,
+   "photo": null,
+   "allergens": [],
+   "dietary": "Meat-free. Contains coconut.",
+   "tip": "Mash a little pumpkin into the gravy to thicken it.",
+   "storage": "Keeps 3 days in the fridge.",
+   "published": "2026-11-04",
+   "occasions": [
+    "christmas",
+    "sunday"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "pigeon_peas",
+     "qty": 340,
+     "unit": "g",
+     "note": "fresh or cooked",
+     "household": "2 cups",
+     "core": true
+    },
+    {
+     "ingredient": "pumpkin",
+     "qty": 200,
+     "unit": "g",
+     "note": "diced",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "coconut_milk",
+     "qty": 250,
+     "unit": "ml",
+     "note": "",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "onion",
+     "qty": 150,
+     "unit": "g",
+     "note": "chopped",
+     "household": "1 medium",
+     "core": false
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 10,
+     "unit": "g",
+     "note": "",
+     "household": "2 cloves",
+     "core": false
+    },
+    {
+     "ingredient": "pimento",
+     "qty": 20,
+     "unit": "g",
+     "note": "",
+     "household": "2 peppers",
+     "core": false
+    },
+    {
+     "ingredient": "brown_sugar",
+     "qty": 12,
+     "unit": "g",
+     "note": "to brown",
+     "household": "1 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 15,
+     "unit": "ml",
+     "note": "",
+     "household": "1 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 250,
+     "unit": "ml",
+     "note": "",
+     "household": "1 cup",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Brown",
+     "text": "Heat the oil, add the brown sugar and let it caramelise."
+    },
+    {
+     "title": "Season",
+     "text": "Add the onion, garlic and pimento, then the peas, and stir to coat."
+    },
+    {
+     "title": "Simmer",
+     "text": "Add the pumpkin, coconut milk and water, cover and simmer for 30 minutes."
+    },
+    {
+     "title": "Finish",
+     "text": "Mash some of the pumpkin into the gravy and season to taste."
+    }
+   ]
+  },
+  {
+   "id": "goat",
+   "title": "Curried Goat",
+   "tagline": "Curry pot · Weekend favourite",
+   "description": "Lean goat simmered in curry with potatoes until it pulls apart. Best with roti or rice.",
+   "category": "Curries & stews",
+   "creator": {
+    "name": "Devon Williams",
+    "verified": false,
+    "location": "Arima"
+   },
+   "prepMins": 20,
+   "cookMins": 90,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 8,
+   "photo": null,
+   "allergens": [],
+   "dietary": "No major allergens declared.",
+   "tip": "Burn the curry properly before the meat goes in. That is where the flavour lives.",
+   "storage": "Tastes better the next day. Keeps 3 days.",
+   "published": "2026-07-19",
+   "occasions": [
+    "eid",
+    "independence",
+    "family"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "goat",
+     "qty": 900,
+     "unit": "g",
+     "note": "trimmed and cubed",
+     "household": "2 lb",
+     "core": true
+    },
+    {
+     "ingredient": "potato",
+     "qty": 300,
+     "unit": "g",
+     "note": "peeled and cubed",
+     "household": "2 medium",
+     "core": true
+    },
+    {
+     "ingredient": "curry_powder",
+     "qty": 25,
+     "unit": "g",
+     "note": "",
+     "household": "3 tbsp",
+     "core": true
+    },
+    {
+     "ingredient": "masala",
+     "qty": 3,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": true
+    },
+    {
+     "ingredient": "green_seasoning",
+     "qty": 45,
+     "unit": "ml",
+     "note": "",
+     "household": "3 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "onion",
+     "qty": 75,
+     "unit": "g",
+     "note": "chopped",
+     "household": "½ cup",
+     "core": false
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 10,
+     "unit": "g",
+     "note": "minced",
+     "household": "2 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 30,
+     "unit": "ml",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 1,
+     "unit": "l",
+     "note": "",
+     "household": "4 cups",
+     "core": false
+    },
+    {
+     "ingredient": "hot_pepper",
+     "qty": 1,
+     "unit": "whole",
+     "note": "",
+     "household": "1 pepper",
+     "core": false
+    },
+    {
+     "ingredient": "salt",
+     "qty": 6,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Season",
+     "text": "Wash the goat and season with green seasoning, onion, garlic and salt."
+    },
+    {
+     "title": "Burn the curry",
+     "text": "Heat the oil and fry the curry powder and masala, mixed with a little water, for one minute."
+    },
+    {
+     "title": "Coat",
+     "text": "Add the goat and stir for ten minutes so every piece is coated."
+    },
+    {
+     "title": "Simmer",
+     "text": "Add the water and hot pepper. Cover and simmer for 1 hour, then add the potatoes and cook 30 minutes more."
+    }
+   ]
+  },
+  {
+   "id": "accra",
+   "title": "Saltfish Accra",
+   "tagline": "Fritters · Good Friday and Carnival",
+   "description": "Crisp little saltfish fritters, fried by the spoonful and eaten hot.",
+   "category": "Snacks & street food",
+   "creator": {
+    "name": "Devon Williams",
+    "verified": false,
+    "location": "Arima"
+   },
+   "prepMins": 20,
+   "cookMins": 15,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 6,
+   "photo": null,
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "dietary": "Contains fish and wheat.",
+   "tip": "Keep the batter soft. Stiff batter gives you heavy accra.",
+   "storage": "Best eaten the same day.",
+   "published": "2026-08-16",
+   "occasions": [
+    "easter",
+    "carnival"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "saltfish",
+     "qty": 115,
+     "unit": "g",
+     "note": "boned and flaked",
+     "household": "¼ lb",
+     "core": true
+    },
+    {
+     "ingredient": "flour",
+     "qty": 250,
+     "unit": "g",
+     "note": "",
+     "household": "2 cups",
+     "core": true
+    },
+    {
+     "ingredient": "baking_powder",
+     "qty": 10,
+     "unit": "g",
+     "note": "",
+     "household": "2 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "green_seasoning",
+     "qty": 30,
+     "unit": "ml",
+     "note": "finely chopped",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 5,
+     "unit": "g",
+     "note": "minced",
+     "household": "1 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "onion",
+     "qty": 15,
+     "unit": "g",
+     "note": "grated",
+     "household": "1 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "hot_pepper",
+     "qty": 0.5,
+     "unit": "whole",
+     "note": "or to taste",
+     "household": "½ pepper",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 180,
+     "unit": "ml",
+     "note": "about",
+     "household": "¾ cup",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 250,
+     "unit": "ml",
+     "note": "for frying",
+     "household": "1 cup",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Prepare the saltfish",
+     "text": "Scald the saltfish, remove the bones and flake it finely."
+    },
+    {
+     "title": "Make the batter",
+     "text": "Mix the flour, baking powder, seasoning, garlic and onion. Add the fish and beat in water to a soft batter."
+    },
+    {
+     "title": "Fry",
+     "text": "Drop teaspoons into hot oil and fry three to four minutes until golden."
+    },
+    {
+     "title": "Serve",
+     "text": "Drain on paper towel and serve hot with a dip."
+    }
+   ]
+  },
+  {
+   "id": "buljol",
+   "title": "Saltfish Buljol",
+   "tagline": "Breakfast · With hot bake",
+   "description": "Flaked saltfish tossed with tomato, onion and peppers. Breakfast with hot bake.",
+   "category": "Sides & provisions",
+   "creator": {
+    "name": "Devon Williams",
+    "verified": false,
+    "location": "Arima"
+   },
+   "prepMins": 15,
+   "cookMins": 10,
+   "timeNote": "",
+   "servings": 4,
+   "saves": 5,
+   "photo": null,
+   "allergens": [
+    "fish"
+   ],
+   "dietary": "Contains fish.",
+   "tip": "Taste the fish after boiling. Boil again if it is still too salty.",
+   "storage": "Keeps 1 day in the fridge.",
+   "published": "2026-09-05",
+   "occasions": [
+    "easter"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "saltfish",
+     "qty": 225,
+     "unit": "g",
+     "note": "boned",
+     "household": "½ lb",
+     "core": true
+    },
+    {
+     "ingredient": "tomato",
+     "qty": 240,
+     "unit": "g",
+     "note": "diced",
+     "household": "2 medium",
+     "core": true
+    },
+    {
+     "ingredient": "onion",
+     "qty": 150,
+     "unit": "g",
+     "note": "thinly sliced",
+     "household": "1 medium",
+     "core": true
+    },
+    {
+     "ingredient": "sweet_pepper",
+     "qty": 75,
+     "unit": "g",
+     "note": "diced",
+     "household": "½ pepper",
+     "core": false
+    },
+    {
+     "ingredient": "hot_pepper",
+     "qty": 0.5,
+     "unit": "whole",
+     "note": "minced",
+     "household": "½ pepper",
+     "core": false
+    },
+    {
+     "ingredient": "chive",
+     "qty": 10,
+     "unit": "g",
+     "note": "chopped",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 30,
+     "unit": "ml",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "lime",
+     "qty": 15,
+     "unit": "ml",
+     "note": "juice",
+     "household": "1 tbsp",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Boil the fish",
+     "text": "Boil the saltfish for ten minutes, drain and repeat if needed."
+    },
+    {
+     "title": "Shred",
+     "text": "Remove bones and skin, then shred finely with a fork."
+    },
+    {
+     "title": "Toss",
+     "text": "Toss with tomato, onion, peppers and chive. Dress with oil and lime."
+    }
+   ]
+  },
+  {
+   "id": "cornsoup",
+   "title": "Corn Soup",
+   "tagline": "Soup pot · Carnival night",
+   "description": "Thick split pea soup loaded with corn, pumpkin and dumplings. A Carnival night favourite.",
+   "category": "One-pot favourites",
+   "creator": {
+    "name": "Devon Williams",
+    "verified": false,
+    "location": "Arima"
+   },
+   "prepMins": 20,
+   "cookMins": 70,
+   "timeNote": "",
+   "servings": 8,
+   "saves": 4,
+   "photo": null,
+   "allergens": [
+    "gluten"
+   ],
+   "dietary": "Contains wheat in the dumplings. Meat-free.",
+   "tip": "Let the pumpkin melt right down. That is what makes it thick.",
+   "storage": "Keeps 3 days. Thin with water when reheating.",
+   "published": "2026-11-05",
+   "occasions": [
+    "carnival"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "split_peas",
+     "qty": 200,
+     "unit": "g",
+     "note": "washed",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "corn",
+     "qty": 4,
+     "unit": "whole",
+     "note": "cut in rounds",
+     "household": "4 cobs",
+     "core": true
+    },
+    {
+     "ingredient": "pumpkin",
+     "qty": 200,
+     "unit": "g",
+     "note": "diced",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "carrot",
+     "qty": 80,
+     "unit": "g",
+     "note": "diced",
+     "household": "1 medium",
+     "core": false
+    },
+    {
+     "ingredient": "onion",
+     "qty": 150,
+     "unit": "g",
+     "note": "chopped",
+     "household": "1 medium",
+     "core": false
+    },
+    {
+     "ingredient": "pimento",
+     "qty": 20,
+     "unit": "g",
+     "note": "",
+     "household": "2 peppers",
+     "core": false
+    },
+    {
+     "ingredient": "shadon_beni",
+     "qty": 6,
+     "unit": "g",
+     "note": "chopped",
+     "household": "3 leaves",
+     "core": false
+    },
+    {
+     "ingredient": "coconut_milk",
+     "qty": 250,
+     "unit": "ml",
+     "note": "",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "flour",
+     "qty": 125,
+     "unit": "g",
+     "note": "for dumplings",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 2,
+     "unit": "l",
+     "note": "",
+     "household": "8 cups",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Cook the peas",
+     "text": "Boil the split peas in the water until soft and falling apart."
+    },
+    {
+     "title": "Add vegetables",
+     "text": "Add pumpkin, carrot, onion and pimento and cook until the pumpkin melts in."
+    },
+    {
+     "title": "Corn and coconut",
+     "text": "Pour in the coconut milk and add the corn."
+    },
+    {
+     "title": "Dumplings",
+     "text": "Knead the flour with a little water, pinch off small dumplings and drop them in. Simmer 15 minutes and finish with shadon beni."
+    }
+   ]
+  },
+  {
+   "id": "sancoche",
+   "title": "Sancoche",
+   "tagline": "Soup pot · Saturday heavy food",
+   "description": "A heavy Saturday soup of split peas, salted beef and ground provision.",
+   "category": "One-pot favourites",
+   "creator": {
+    "name": "Devon Williams",
+    "verified": false,
+    "location": "Arima"
+   },
+   "prepMins": 30,
+   "cookMins": 90,
+   "timeNote": "",
+   "servings": 8,
+   "saves": 2,
+   "photo": null,
+   "allergens": [],
+   "dietary": "No major allergens declared.",
+   "tip": "Soak the salted beef overnight or the pot will be too salty.",
+   "storage": "Keeps 3 days in the fridge.",
+   "published": "2026-09-19",
+   "occasions": [
+    "emancipation",
+    "family"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "split_peas",
+     "qty": 200,
+     "unit": "g",
+     "note": "",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "salted_beef",
+     "qty": 450,
+     "unit": "g",
+     "note": "soaked and cut",
+     "household": "1 lb",
+     "core": true
+    },
+    {
+     "ingredient": "dasheen",
+     "qty": 450,
+     "unit": "g",
+     "note": "peeled and cubed",
+     "household": "1 lb",
+     "core": true
+    },
+    {
+     "ingredient": "eddoes",
+     "qty": 225,
+     "unit": "g",
+     "note": "peeled",
+     "household": "½ lb",
+     "core": false
+    },
+    {
+     "ingredient": "cassava",
+     "qty": 225,
+     "unit": "g",
+     "note": "peeled",
+     "household": "½ lb",
+     "core": false
+    },
+    {
+     "ingredient": "green_fig",
+     "qty": 2,
+     "unit": "whole",
+     "note": "peeled",
+     "household": "2 figs",
+     "core": false
+    },
+    {
+     "ingredient": "pumpkin",
+     "qty": 200,
+     "unit": "g",
+     "note": "diced",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "coconut_milk",
+     "qty": 250,
+     "unit": "ml",
+     "note": "",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "chive",
+     "qty": 50,
+     "unit": "g",
+     "note": "",
+     "household": "1 bundle",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 2.5,
+     "unit": "l",
+     "note": "",
+     "household": "10 cups",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Prepare the beef",
+     "text": "Soak the salted beef overnight, boil for 20 minutes and drain."
+    },
+    {
+     "title": "Cook the peas",
+     "text": "Boil the split peas until soft, then add the beef."
+    },
+    {
+     "title": "Add provision",
+     "text": "Add the dasheen, eddoes, cassava, fig and pumpkin and cook until tender."
+    },
+    {
+     "title": "Finish",
+     "text": "Stir in coconut milk and chive and simmer ten minutes more."
+    }
+   ]
+  },
+  {
+   "id": "dhalpurie",
+   "title": "Dhalpurie Roti",
+   "tagline": "Roti · Divali and every Sunday",
+   "description": "Soft roti filled with ground seasoned split peas, cooked on a hot tawa.",
+   "category": "Sides & provisions",
+   "creator": {
+    "name": "Leela Singh",
+    "verified": false,
+    "location": "Princes Town"
+   },
+   "prepMins": 45,
+   "cookMins": 45,
+   "timeNote": "",
+   "servings": 8,
+   "saves": 7,
+   "photo": null,
+   "allergens": [
+    "gluten"
+   ],
+   "dietary": "Contains wheat. Meat-free.",
+   "tip": "Boil the peas just tender. Mushy peas will tear the dough.",
+   "storage": "Wrap in a cloth to keep soft. Best the same day.",
+   "published": "2026-07-26",
+   "occasions": [
+    "divali",
+    "eid",
+    "sunday"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "flour",
+     "qty": 500,
+     "unit": "g",
+     "note": "",
+     "household": "4 cups",
+     "core": true
+    },
+    {
+     "ingredient": "baking_powder",
+     "qty": 10,
+     "unit": "g",
+     "note": "",
+     "household": "2 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "split_peas",
+     "qty": 200,
+     "unit": "g",
+     "note": "",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "geera",
+     "qty": 3,
+     "unit": "g",
+     "note": "roasted and ground",
+     "household": "1 tsp",
+     "core": true
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 15,
+     "unit": "g",
+     "note": "",
+     "household": "3 cloves",
+     "core": false
+    },
+    {
+     "ingredient": "hot_pepper",
+     "qty": 1,
+     "unit": "whole",
+     "note": "",
+     "household": "1 pepper",
+     "core": false
+    },
+    {
+     "ingredient": "turmeric",
+     "qty": 1,
+     "unit": "g",
+     "note": "",
+     "household": "¼ tsp",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 120,
+     "unit": "ml",
+     "note": "for cooking",
+     "household": "½ cup",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 360,
+     "unit": "ml",
+     "note": "about",
+     "household": "1½ cups",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Make the dough",
+     "text": "Mix flour, baking powder and water to a soft dough. Cover and rest 30 minutes."
+    },
+    {
+     "title": "Cook the peas",
+     "text": "Boil the split peas with the saffron until just tender. Drain and dry."
+    },
+    {
+     "title": "Grind the filling",
+     "text": "Grind the peas with garlic and pepper, then mix in the geera."
+    },
+    {
+     "title": "Fill and cook",
+     "text": "Fill each dough ball, roll gently and cook on a hot tawa, brushing with oil."
+    }
+   ]
+  },
+  {
+   "id": "channa",
+   "title": "Curried Channa and Potato",
+   "tagline": "Curry pot · Meat-free",
+   "description": "Channa and potato curried together until thick. Good with roti or as a doubles filling.",
+   "category": "Curries & stews",
+   "creator": {
+    "name": "Leela Singh",
+    "verified": false,
+    "location": "Princes Town"
+   },
+   "prepMins": 10,
+   "cookMins": 35,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 6,
+   "photo": null,
+   "allergens": [],
+   "dietary": "Meat-free. No major allergens declared.",
+   "tip": "Crush a few potatoes at the end to thicken the gravy.",
+   "storage": "Keeps 3 days in the fridge.",
+   "published": "2026-08-23",
+   "occasions": [
+    "divali",
+    "eid"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "channa",
+     "qty": 360,
+     "unit": "g",
+     "note": "cooked",
+     "household": "2 cups",
+     "core": true
+    },
+    {
+     "ingredient": "potato",
+     "qty": 300,
+     "unit": "g",
+     "note": "peeled and cubed",
+     "household": "2 medium",
+     "core": true
+    },
+    {
+     "ingredient": "curry_powder",
+     "qty": 15,
+     "unit": "g",
+     "note": "",
+     "household": "2 tbsp",
+     "core": true
+    },
+    {
+     "ingredient": "geera",
+     "qty": 3,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": true
+    },
+    {
+     "ingredient": "onion",
+     "qty": 150,
+     "unit": "g",
+     "note": "sliced",
+     "household": "1 medium",
+     "core": false
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 15,
+     "unit": "g",
+     "note": "minced",
+     "household": "3 cloves",
+     "core": false
+    },
+    {
+     "ingredient": "shadon_beni",
+     "qty": 6,
+     "unit": "g",
+     "note": "chopped",
+     "household": "3 leaves",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 30,
+     "unit": "ml",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 500,
+     "unit": "ml",
+     "note": "",
+     "household": "2 cups",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Soften",
+     "text": "Fry the onion and garlic in oil until soft."
+    },
+    {
+     "title": "Burn the curry",
+     "text": "Stir in curry powder and geera with a splash of water for one minute."
+    },
+    {
+     "title": "Simmer",
+     "text": "Add channa, potato and water. Cover and simmer 20 to 25 minutes."
+    },
+    {
+     "title": "Finish",
+     "text": "Crush some potato to thicken and finish with shadon beni."
+    }
+   ]
+  },
+  {
+   "id": "parsad",
+   "title": "Parsad",
+   "tagline": "Sweet · Divali offering",
+   "description": "Flour roasted in ghee and cooked with milk, raisins and elychee.",
+   "category": "Drinks & sweets",
+   "creator": {
+    "name": "Leela Singh",
+    "verified": false,
+    "location": "Princes Town"
+   },
+   "prepMins": 5,
+   "cookMins": 25,
+   "timeNote": "",
+   "servings": 10,
+   "saves": 5,
+   "photo": null,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "dietary": "Contains wheat and milk.",
+   "tip": "Keep stirring. The flour goes from golden to burnt very quickly.",
+   "storage": "Best warm on the day.",
+   "published": "2026-09-12",
+   "occasions": [
+    "divali"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "flour",
+     "qty": 125,
+     "unit": "g",
+     "note": "",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "ghee",
+     "qty": 160,
+     "unit": "g",
+     "note": "",
+     "household": "¾ cup",
+     "core": true
+    },
+    {
+     "ingredient": "sugar",
+     "qty": 200,
+     "unit": "g",
+     "note": "",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "milk",
+     "qty": 750,
+     "unit": "ml",
+     "note": "",
+     "household": "3 cups",
+     "core": true
+    },
+    {
+     "ingredient": "raisins",
+     "qty": 40,
+     "unit": "g",
+     "note": "",
+     "household": "¼ cup",
+     "core": false
+    },
+    {
+     "ingredient": "cardamom",
+     "qty": 1,
+     "unit": "g",
+     "note": "ground",
+     "household": "½ tsp",
+     "core": true
+    }
+   ],
+   "steps": [
+    {
+     "title": "Roast the flour",
+     "text": "Melt the ghee and stir in the flour until golden and nutty."
+    },
+    {
+     "title": "Add the milk",
+     "text": "Warm the milk with the sugar and pour it in slowly, stirring all the time."
+    },
+    {
+     "title": "Finish",
+     "text": "Add raisins and elychee and cook until it pulls from the sides of the pot."
+    }
+   ]
+  },
+  {
+   "id": "phulourie",
+   "title": "Phulourie",
+   "tagline": "Street food · With chutney",
+   "description": "Golden split pea fritters served with tamarind or mango chutney.",
+   "category": "Snacks & street food",
+   "creator": {
+    "name": "Leela Singh",
+    "verified": false,
+    "location": "Princes Town"
+   },
+   "prepMins": 70,
+   "cookMins": 15,
+   "timeNote": "",
+   "servings": 8,
+   "saves": 4,
+   "photo": null,
+   "allergens": [
+    "gluten"
+   ],
+   "dietary": "Contains wheat. Meat-free.",
+   "tip": "Rest the batter a full hour so it puffs.",
+   "storage": "Best eaten warm.",
+   "published": "2026-09-26",
+   "occasions": [
+    "divali",
+    "carnival"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "split_peas",
+     "qty": 200,
+     "unit": "g",
+     "note": "ground into flour",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "flour",
+     "qty": 125,
+     "unit": "g",
+     "note": "",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "baking_powder",
+     "qty": 10,
+     "unit": "g",
+     "note": "",
+     "household": "2 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "turmeric",
+     "qty": 2,
+     "unit": "g",
+     "note": "",
+     "household": "½ tsp",
+     "core": true
+    },
+    {
+     "ingredient": "geera",
+     "qty": 3,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "garlic",
+     "qty": 10,
+     "unit": "g",
+     "note": "minced",
+     "household": "2 cloves",
+     "core": false
+    },
+    {
+     "ingredient": "hot_pepper",
+     "qty": 0.5,
+     "unit": "whole",
+     "note": "minced",
+     "household": "½ pepper",
+     "core": false
+    },
+    {
+     "ingredient": "water",
+     "qty": 250,
+     "unit": "ml",
+     "note": "about",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 250,
+     "unit": "ml",
+     "note": "for frying",
+     "household": "1 cup",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Mix",
+     "text": "Mix the pea flour, flour, baking powder, saffron and geera."
+    },
+    {
+     "title": "Rest the batter",
+     "text": "Add garlic, pepper and water to a thick batter. Rest for an hour."
+    },
+    {
+     "title": "Fry",
+     "text": "Fry small spoonfuls until puffed and golden. Serve with chutney."
+    }
+   ]
+  },
+  {
+   "id": "hotcross",
+   "title": "Hot Cross Buns",
+   "tagline": "Bake · Good Friday",
+   "description": "Spiced Good Friday buns with raisins and a flour paste cross.",
+   "category": "Bakes & roasts",
+   "creator": {
+    "name": "Leela Singh",
+    "verified": false,
+    "location": "Princes Town"
+   },
+   "prepMins": 120,
+   "cookMins": 20,
+   "timeNote": "",
+   "servings": 12,
+   "saves": 2,
+   "photo": null,
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "dietary": "Contains wheat, eggs and milk.",
+   "tip": "A warm spot helps the dough rise. The top of the fridge works.",
+   "storage": "Keeps 2 days in a tin.",
+   "published": "2026-11-03",
+   "occasions": [
+    "easter"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "flour",
+     "qty": 500,
+     "unit": "g",
+     "note": "",
+     "household": "4 cups",
+     "core": true
+    },
+    {
+     "ingredient": "yeast",
+     "qty": 10,
+     "unit": "g",
+     "note": "",
+     "household": "1 tbsp",
+     "core": true
+    },
+    {
+     "ingredient": "sugar",
+     "qty": 50,
+     "unit": "g",
+     "note": "",
+     "household": "¼ cup",
+     "core": false
+    },
+    {
+     "ingredient": "mixed_spice",
+     "qty": 6,
+     "unit": "g",
+     "note": "",
+     "household": "2 tsp",
+     "core": true
+    },
+    {
+     "ingredient": "butter",
+     "qty": 55,
+     "unit": "g",
+     "note": "",
+     "household": "¼ cup",
+     "core": false
+    },
+    {
+     "ingredient": "eggs",
+     "qty": 1,
+     "unit": "whole",
+     "note": "",
+     "household": "1 egg",
+     "core": false
+    },
+    {
+     "ingredient": "milk",
+     "qty": 250,
+     "unit": "ml",
+     "note": "warm",
+     "household": "1 cup",
+     "core": false
+    },
+    {
+     "ingredient": "raisins",
+     "qty": 110,
+     "unit": "g",
+     "note": "",
+     "household": "¾ cup",
+     "core": true
+    }
+   ],
+   "steps": [
+    {
+     "title": "Wake the yeast",
+     "text": "Dissolve the yeast in warm milk with a little sugar and leave it to froth."
+    },
+    {
+     "title": "Knead",
+     "text": "Rub butter into the flour, sugar and spice. Add yeast and egg and knead smooth. Work in the raisins."
+    },
+    {
+     "title": "Rise and shape",
+     "text": "Rise until doubled, shape 12 buns and rise again."
+    },
+    {
+     "title": "Bake",
+     "text": "Pipe a cross on each and bake at 190°C / 375°F for 20 minutes."
+    }
+   ]
+  },
+  {
+   "id": "macpie",
+   "title": "Macaroni Pie",
+   "tagline": "Side · Sunday lunch must-have",
+   "description": "Firm baked macaroni and cheese that slices clean, the way it is served at Sunday lunch.",
+   "category": "Sides & provisions",
+   "creator": {
+    "name": "Nicholas Chin",
+    "verified": false,
+    "location": "Chaguanas"
+   },
+   "prepMins": 20,
+   "cookMins": 45,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 9,
+   "photo": "macpie",
+   "allergens": [
+    "gluten",
+    "milk",
+    "eggs"
+   ],
+   "dietary": "Contains wheat, milk and eggs.",
+   "tip": "Rest it ten minutes before cutting or it will not hold its shape.",
+   "storage": "Keeps 3 days in the fridge.",
+   "published": "2026-08-30",
+   "occasions": [
+    "sunday",
+    "christmas",
+    "easter"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "macaroni",
+     "qty": 225,
+     "unit": "g",
+     "note": "",
+     "household": "1 pack (8 oz)",
+     "core": true
+    },
+    {
+     "ingredient": "cheese",
+     "qty": 200,
+     "unit": "g",
+     "note": "grated",
+     "household": "2 cups",
+     "core": true
+    },
+    {
+     "ingredient": "evaporated_milk",
+     "qty": 375,
+     "unit": "ml",
+     "note": "",
+     "household": "1½ cups",
+     "core": true
+    },
+    {
+     "ingredient": "eggs",
+     "qty": 2,
+     "unit": "whole",
+     "note": "beaten",
+     "household": "2 eggs",
+     "core": true
+    },
+    {
+     "ingredient": "onion",
+     "qty": 30,
+     "unit": "g",
+     "note": "grated",
+     "household": "2 tbsp",
+     "core": true
+    },
+    {
+     "ingredient": "salt",
+     "qty": 6,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "white_pepper",
+     "qty": 1,
+     "unit": "g",
+     "note": "",
+     "household": "¼ tsp",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Boil the macaroni",
+     "text": "Boil the macaroni in salted water until just tender. Drain well."
+    },
+    {
+     "title": "Make the custard",
+     "text": "Beat the eggs until fluffy and stir in the evaporated milk, onion, salt and pepper."
+    },
+    {
+     "title": "Combine",
+     "text": "Mix the macaroni with most of the cheese, then pour in the egg mixture."
+    },
+    {
+     "title": "Bake",
+     "text": "Spread in a greased dish, top with the rest of the cheese and bake at 180°C / 350°F for 30 minutes until firm."
+    }
+   ]
+  },
+  {
+   "id": "coconutbake",
+   "title": "Coconut Bake",
+   "tagline": "Bake · Breakfast with buljol",
+   "description": "A soft round bread made rich with grated coconut. Split and eat with buljol.",
+   "category": "Bakes & roasts",
+   "creator": {
+    "name": "Nicholas Chin",
+    "verified": false,
+    "location": "Chaguanas"
+   },
+   "prepMins": 20,
+   "cookMins": 30,
+   "timeNote": "",
+   "servings": 8,
+   "saves": 6,
+   "photo": null,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "dietary": "Contains wheat and milk.",
+   "tip": "Tap the bottom. If it sounds hollow, it is done.",
+   "storage": "Keeps 2 days wrapped.",
+   "published": "2026-09-02",
+   "occasions": [
+    "emancipation",
+    "sunday"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "flour",
+     "qty": 4,
+     "unit": "cup",
+     "note": "",
+     "household": "",
+     "core": true
+    },
+    {
+     "ingredient": "coconut",
+     "qty": 1,
+     "unit": "cup",
+     "note": "grated",
+     "household": "",
+     "core": true
+    },
+    {
+     "ingredient": "baking_powder",
+     "qty": 20,
+     "unit": "g",
+     "note": "",
+     "household": "4 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "sugar",
+     "qty": 25,
+     "unit": "g",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "butter",
+     "qty": 45,
+     "unit": "g",
+     "note": "",
+     "household": "3 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "coconut_milk",
+     "qty": 300,
+     "unit": "ml",
+     "note": "or water",
+     "household": "1¼ cups",
+     "core": true
+    },
+    {
+     "ingredient": "salt",
+     "qty": 6,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Rub in",
+     "text": "Mix the flour, baking powder, sugar and salt, then rub in the butter."
+    },
+    {
+     "title": "Make the dough",
+     "text": "Stir in the coconut and enough coconut milk to make a soft dough."
+    },
+    {
+     "title": "Shape",
+     "text": "Knead lightly and shape into a round about an inch thick."
+    },
+    {
+     "title": "Bake",
+     "text": "Bake at 190°C / 375°F for 30 minutes."
+    }
+   ]
+  },
+  {
+   "id": "figpie",
+   "title": "Green Fig and Saltfish Pie",
+   "tagline": "Provision · Baked under cheese",
+   "description": "Mashed green fig layered with seasoned saltfish and baked under cheese.",
+   "category": "Sides & provisions",
+   "creator": {
+    "name": "Nicholas Chin",
+    "verified": false,
+    "location": "Chaguanas"
+   },
+   "prepMins": 25,
+   "cookMins": 45,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 4,
+   "photo": null,
+   "allergens": [
+    "fish",
+    "milk",
+    "eggs"
+   ],
+   "dietary": "Contains fish, milk and eggs.",
+   "tip": "Oil your hands before peeling the figs to stop the sap staining.",
+   "storage": "Keeps 2 days in the fridge.",
+   "published": "2026-09-20",
+   "occasions": [
+    "emancipation"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "green_fig",
+     "qty": 10,
+     "unit": "whole",
+     "note": "peeled",
+     "household": "10 figs",
+     "core": true
+    },
+    {
+     "ingredient": "saltfish",
+     "qty": 225,
+     "unit": "g",
+     "note": "boned and flaked",
+     "household": "½ lb",
+     "core": true
+    },
+    {
+     "ingredient": "butter",
+     "qty": 30,
+     "unit": "g",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "milk",
+     "qty": 125,
+     "unit": "ml",
+     "note": "",
+     "household": "½ cup",
+     "core": false
+    },
+    {
+     "ingredient": "onion",
+     "qty": 150,
+     "unit": "g",
+     "note": "chopped",
+     "household": "1 medium",
+     "core": false
+    },
+    {
+     "ingredient": "tomato",
+     "qty": 240,
+     "unit": "g",
+     "note": "chopped",
+     "household": "2 medium",
+     "core": false
+    },
+    {
+     "ingredient": "chive",
+     "qty": 10,
+     "unit": "g",
+     "note": "",
+     "household": "2 tbsp",
+     "core": false
+    },
+    {
+     "ingredient": "eggs",
+     "qty": 1,
+     "unit": "whole",
+     "note": "beaten",
+     "household": "1 egg",
+     "core": false
+    },
+    {
+     "ingredient": "cheese",
+     "qty": 50,
+     "unit": "g",
+     "note": "grated",
+     "household": "½ cup",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Mash the fig",
+     "text": "Boil the figs until tender and mash with butter, milk and egg."
+    },
+    {
+     "title": "Cook the fish",
+     "text": "Fry the onion, tomato and chive, then add the saltfish for five minutes."
+    },
+    {
+     "title": "Layer and bake",
+     "text": "Layer fig, fish, then fig. Top with cheese and bake at 180°C / 350°F for 30 minutes."
+    }
+   ]
+  },
+  {
+   "id": "pone",
+   "title": "Cassava Pone",
+   "tagline": "Sweet · Christmas tin",
+   "description": "Dense, sticky cassava and coconut cake spiced with cinnamon and nutmeg.",
+   "category": "Drinks & sweets",
+   "creator": {
+    "name": "Nicholas Chin",
+    "verified": false,
+    "location": "Chaguanas"
+   },
+   "prepMins": 30,
+   "cookMins": 60,
+   "timeNote": "",
+   "servings": 12,
+   "saves": 3,
+   "photo": null,
+   "allergens": [
+    "milk"
+   ],
+   "dietary": "Contains milk.",
+   "tip": "Use sweet cassava only. Bitter cassava needs special processing.",
+   "storage": "Keeps 4 days covered.",
+   "published": "2026-11-02",
+   "occasions": [
+    "christmas"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "cassava",
+     "qty": 900,
+     "unit": "g",
+     "note": "peeled and grated",
+     "household": "2 lb",
+     "core": true
+    },
+    {
+     "ingredient": "coconut",
+     "qty": 80,
+     "unit": "g",
+     "note": "grated",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "pumpkin",
+     "qty": 150,
+     "unit": "g",
+     "note": "grated",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "brown_sugar",
+     "qty": 330,
+     "unit": "g",
+     "note": "",
+     "household": "1½ cups",
+     "core": false
+    },
+    {
+     "ingredient": "evaporated_milk",
+     "qty": 410,
+     "unit": "ml",
+     "note": "",
+     "household": "1 tin",
+     "core": false
+    },
+    {
+     "ingredient": "butter",
+     "qty": 55,
+     "unit": "g",
+     "note": "melted",
+     "household": "¼ cup",
+     "core": false
+    },
+    {
+     "ingredient": "cinnamon",
+     "qty": 3,
+     "unit": "g",
+     "note": "ground",
+     "household": "1 tsp",
+     "core": true
+    },
+    {
+     "ingredient": "nutmeg",
+     "qty": 1,
+     "unit": "g",
+     "note": "",
+     "household": "½ tsp",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Grate",
+     "text": "Grate the cassava, coconut and pumpkin into a large bowl."
+    },
+    {
+     "title": "Mix",
+     "text": "Stir in the sugar, milk, butter and spices."
+    },
+    {
+     "title": "Bake",
+     "text": "Bake in a greased tin at 180°C / 350°F for about an hour until dark golden."
+    }
+   ]
+  },
+  {
+   "id": "fritters",
+   "title": "Pumpkin Fritters",
+   "tagline": "Snack · Sweet and spiced",
+   "description": "Soft spiced pumpkin fritters, crisp at the edges and dusted with sugar.",
+   "category": "Snacks & street food",
+   "creator": {
+    "name": "Joel Charles",
+    "verified": false,
+    "location": "Scarborough"
+   },
+   "prepMins": 15,
+   "cookMins": 15,
+   "timeNote": "",
+   "servings": 6,
+   "saves": 11,
+   "photo": null,
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
+   "dietary": "Contains wheat and eggs.",
+   "tip": "Drain the pumpkin well or the fritters will soak up oil.",
+   "storage": "Best eaten warm.",
+   "published": "2026-11-06",
+   "occasions": [
+    "family"
+   ],
+   "ingredients": [
+    {
+     "ingredient": "pumpkin",
+     "qty": 450,
+     "unit": "g",
+     "note": "boiled and mashed",
+     "household": "2 cups",
+     "core": true
+    },
+    {
+     "ingredient": "flour",
+     "qty": 125,
+     "unit": "g",
+     "note": "",
+     "household": "1 cup",
+     "core": true
+    },
+    {
+     "ingredient": "sugar",
+     "qty": 50,
+     "unit": "g",
+     "note": "",
+     "household": "¼ cup",
+     "core": false
+    },
+    {
+     "ingredient": "cinnamon",
+     "qty": 3,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": true
+    },
+    {
+     "ingredient": "nutmeg",
+     "qty": 1,
+     "unit": "g",
+     "note": "",
+     "household": "¼ tsp",
+     "core": false
+    },
+    {
+     "ingredient": "eggs",
+     "qty": 1,
+     "unit": "whole",
+     "note": "",
+     "household": "1 egg",
+     "core": false
+    },
+    {
+     "ingredient": "baking_powder",
+     "qty": 5,
+     "unit": "g",
+     "note": "",
+     "household": "1 tsp",
+     "core": false
+    },
+    {
+     "ingredient": "oil",
+     "qty": 125,
+     "unit": "ml",
+     "note": "for frying",
+     "household": "½ cup",
+     "core": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Mix",
+     "text": "Mix the pumpkin, flour, sugar, spices, egg and baking powder."
+    },
+    {
+     "title": "Fry",
+     "text": "Fry spoonfuls in shallow oil until browned on both sides."
+    },
+    {
+     "title": "Serve",
+     "text": "Drain and dust with sugar."
+    }
+   ]
+  }
+ ]
+}
