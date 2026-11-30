@@ -26,9 +26,9 @@ const CreatorViews = (() => {
           <p class="tiny muted" style="margin:12px 0 0">Only Published recipes count. Submitted and Returned recipes don’t count toward the recipe goal.</p>`}</div>
         ${ret[0] ? `<div class="panel gold"><h2>This pot needs another look</h2>${UI.statusTag('Returned')}<h3 style="margin:10px 0 6px">${esc(ret[0].title)}</h3><p class="small">${esc(ret[0].last_return_reason)}</p><button class="btn btn-white" data-action="return-view" data-id="${ret[0].recipe_id}">Read feedback &amp; edit</button><p class="tiny muted" style="margin:10px 0 0">Feedback is here to help every home cook succeed.</p></div>`
           : `<div class="panel"><h2>Nothing needs another look</h2><p class="small muted">Returned recipes appear here with the administrator’s reason so you can fix and resubmit them.</p></div>`}</div>
-      <div class="panel" style="margin-top:22px"><h2>Recipes from your kitchen</h2><div class="row between"><div class="row" style="gap:6px">${[['all', 'All ' + mine.length], ['Published', 'Published ' + t.published], ['Submitted', 'Submitted ' + t.submitted], ['Returned', 'Returned ' + t.returned]].map(([k, l]) => `<button class="pill ${tableFilter === k ? 'on' : ''}" style="font-size:12px;padding:2px 10px" data-action="kitchen-filter" data-k="${k}">${l}</button>`).join('')}</div><span class="tiny muted">Updated ${UI.dLong(UI.iso(Store.today()))}</span></div>
+      <div class="panel" style="margin-top:22px"><h2>Recipes from your kitchen</h2><div class="row between"><div class="row" style="gap:6px">${[['all', 'All ' + mine.length], ['Published', 'Published ' + t.published], ['Submitted', 'Submitted ' + t.submitted], ['Returned', 'Returned ' + t.returned], ['Family', 'Family only ' + t.family]].map(([k, l]) => `<button class="pill ${tableFilter === k ? 'on' : ''}" style="font-size:12px;padding:2px 10px" data-action="kitchen-filter" data-k="${k}">${l}</button>`).join('')}</div><span class="tiny muted">Updated ${UI.dLong(UI.iso(Store.today()))}</span></div>
         <table class="t" style="margin-top:12px"><thead><tr><th>Recipe</th><th>Status</th><th>Last updated</th><th>Saves</th><th>Action</th></tr></thead><tbody>
-        ${shown.map(r => `<tr><td>${esc(r.title)}</td><td>${UI.statusTag(r.status)}</td><td class="small">${UI.dShort(r.updated_at)}</td><td>${r.status === 'Published' ? r.save_count : '—'}</td>
+        ${shown.map(r => `<tr><td>${esc(r.title)}</td><td>${UI.statusTag(r.status)}</td><td class="small">${UI.dShort(r.updated_at)}</td><td>${r.status === 'Published' || r.status === 'Family' ? r.save_count : '—'}</td>
           <td>${r.status === 'Returned' ? `<button class="link-btn" data-action="return-view" data-id="${r.recipe_id}">View return reason →</button>` : r.status === 'Submitted' ? `<a href="${UI.recipeHref(r)}" class="small">View submission →</a>` : `<a href="${UI.recipeHref(r)}" class="small">View recipe →</a> <a href="#edit-${UI.slug(r.recipe_id)}" class="tiny muted" style="margin-left:8px">Edit</a>`}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No recipes here yet.</td></tr>'}</tbody></table></div>
       <div class="panel" style="margin-top:22px"><div class="row between"><div class="row"><h2 style="margin:0">Message administrator</h2><button class="btn btn-white btn-sm btn-serif" data-action="compose">New message</button></div></div><p class="small muted">Send ${esc(UI.first(UI.creatorName(db, { creator_id: 'u_admin' }) || 'the administrator'))} a suggestion, report an issue or ask a question.</p>
         ${latest ? `<div class="thread-card"><div class="row between small"><span>Recent thread</span><button class="link-btn" data-action="thread" data-id="${latest.message_id}">View conversation</button></div>
@@ -73,7 +73,7 @@ const CreatorViews = (() => {
   /* ---------- Share a recipe (upload and edit) ---------- */
   let F = null;
   function blank() {
-    return { id: null, title: '', description: '', category: '', prep_mins: '', cook_mins: '', servings: '', calories: '', video_url: '', kitchen_note: '', dietary_notes: '', occasions: [], allergens: [], no_allergens: false, confirm: false, image: null, errors: {},
+    return { id: null, title: '', description: '', category: '', prep_mins: '', cook_mins: '', servings: '', calories: '', video_url: '', kitchen_note: '', dietary_notes: '', occasions: [], allergens: [], no_allergens: false, confirm: false, image: null, errors: {}, visibility: null,
       ingredients: [{ name: '', quantity: '', unit: 'g', is_core: true, note: '', household: '' }, { name: '', quantity: '', unit: 'g', is_core: true, note: '', household: '' }, { name: '', quantity: '', unit: 'g', is_core: false, note: '', household: '' }],
       steps: [{ title: '', text: '', photo: null }, { title: '', text: '', photo: null }] };
   }
@@ -85,7 +85,7 @@ const CreatorViews = (() => {
     if (F && F.id === r.recipe_id) return F;
     F = { id: r.recipe_id, status: r.status, returnReason: r.last_return_reason, returnedAt: r.last_returned_at, title: r.title, description: r.description, category: r.category, prep_mins: r.prep_mins, cook_mins: r.cook_mins, servings: r.servings,
       calories: r.calories == null ? '' : r.calories, video_url: r.video_url || '', kitchen_note: r.kitchen_note || '', dietary_notes: r.dietary_notes || '', occasions: db.recipe_occasions.filter(o => o.recipe_id === r.recipe_id).map(o => o.occasion_id),
-      allergens: [...(r.allergens || [])], no_allergens: !(r.allergens || []).length, confirm: false, image: { existing: UI.photo(r), name: 'current photo', size: 0 }, errors: {},
+      allergens: [...(r.allergens || [])], no_allergens: !(r.allergens || []).length, confirm: false, image: { existing: UI.photo(r), name: 'current photo', size: 0 }, errors: {}, visibility: r.status === 'Family' ? 'family' : 'public',
       ingredients: R.recipeIngredients(db, r.recipe_id).map(ri => ({ name: UI.ingName(db, ri.ingredient_id), quantity: ri.quantity, unit: ri.unit, is_core: ri.is_core, note: ri.note, household: ri.household })),
       steps: r.steps.map(s => ({ ...s })) };
     return F;
@@ -107,7 +107,19 @@ const CreatorViews = (() => {
     const errCount = Object.keys(e).length;
     const ingNames = [...db.ingredients].sort((a, b) => a.local_name.localeCompare(b.local_name)).map(i => `<option value="${esc(UI.cap(i.local_name))}">`).join('');
     const img = f.image && (f.image.dataUrl || f.image.existing);
-    return `<div class="wrap"><a href="#creator" class="back">← Back to Creator Dashboard</a><div class="eyebrow">Content creator · ${f.id ? (f.status === 'Returned' ? 'Edit & resubmit' : 'Edit a recipe') : 'Share a recipe'}</div>
+    const cook = u.role === 'home_cook', fam = Store.familyOf(u);
+    if (!f.visibility) f.visibility = cook || (fam && false) ? 'family' : 'public';
+    if (cook) f.visibility = 'family';
+    const isFam = f.visibility === 'family';
+    const backHref = cook ? '#family' : '#creator', backLabel = cook ? 'Back to Family table' : 'Back to Creator Dashboard';
+    const visPanel = `<section class="panel ${fe('visibility')}"><h2>Who can see this recipe?</h2>
+      <div class="vis-options">
+        <button type="button" class="vis ${!isFam ? 'on' : ''}" data-action="vis-set" data-v="public" ${cook ? 'disabled' : ''} aria-pressed="${!isFam}"><b>Public</b><span>Everyone on Sunday Lunch. An administrator reviews it before it is published.</span></button>
+        <button type="button" class="vis ${isFam ? 'on' : ''}" data-action="vis-set" data-v="family" ${fam ? '' : 'disabled'} aria-pressed="${isFam}"><b>Family</b><span>${fam ? esc(fam.name) + ' and its connected families only. Shared straight away, with no review queue.' : 'Start or join a family on the Family table to use this option.'}</span></button></div>
+      ${cook ? `<p class="tiny muted" style="margin:8px 0 0">Home cooks share with their family. <a href="#profile">Become a content creator</a> to share recipes with everyone.</p>` : ''}
+      ${!fam ? `<p class="tiny" style="margin:8px 0 0"><a href="#family">Set up your family →</a></p>` : ''}
+      ${f.status === 'Family' && !isFam ? '<p class="tiny muted" style="margin:8px 0 0">Making this recipe public sends it to the administrator for review. Your family keeps seeing it once it is published.</p>' : ''}${err('visibility')}</section>`;
+    return `<div class="wrap"><a href="${backHref}" class="back">← ${backLabel}</a><div class="eyebrow">${cook ? 'Home cook' : 'Content creator'} · ${f.id ? (f.status === 'Returned' ? 'Edit & resubmit' : 'Edit a recipe') : isFam ? 'Share a family recipe' : 'Share a recipe'}</div>
       ${f.status === 'Returned' ? `<div class="panel gold" style="margin:10px 0 18px"><div class="row between"><div><span class="tag status-Returned">Returned</span> <b style="font-weight:400">${esc(f.title)}</b><div class="tiny muted">${esc(u.full_name)} · returned ${UI.dLong(f.returnedAt)}</div></div></div><div class="small" style="margin-top:8px"><span class="muted">Reviewer’s return reason:</span> ${esc(f.returnReason)}</div><p class="tiny muted" style="margin:6px 0 0">Your previous ingredients and photo are preserved. Resubmitting changes Returned to Submitted. Publication still requires administrator approval.</p></div>` : ''}
       ${errCount ? `<div class="note red" id="form-errors" role="alert" style="margin:10px 0 18px">${I.alert}<div><b>A few things still need your attention</b>Complete the highlighted fields before submitting your recipe. Everything you entered has been kept.</div></div>` : ''}
       <form data-form="upload" novalidate><div class="upload-grid"><div class="stack">
@@ -141,17 +153,25 @@ const CreatorViews = (() => {
           <div class="grid g4" style="gap:8px">${R.ALLERGENS.map(([k, l]) => `<label class="check"><input type="checkbox" data-allergen="${k}" ${f.allergens.includes(k) ? 'checked' : ''} ${f.no_allergens ? 'disabled' : ''}>${l}</label>`).join('')}<label class="check"><input type="checkbox" data-action="no-allergens" ${f.no_allergens ? 'checked' : ''}>None declared</label></div>${err('allergens')}
           <div class="field" style="margin-top:14px"><label>Other dietary notes</label><input class="input" data-bind="dietary_notes" value="${esc(f.dietary_notes)}" placeholder="e.g. Contains coconut. Check curry powder ingredients for your household."></div>
           <div class="label" style="margin-top:14px">Occasions</div><div class="row" style="gap:6px;margin-top:6px">${db.occasions.map(o => `<button type="button" class="pill ${f.occasions.includes(o.occasion_id) ? 'on' : ''}" data-action="occ-toggle" data-occ="${o.occasion_id}">${esc(o.name)}</button>`).join('')}</div></section>
+        ${visPanel}
         <section class="panel ${fe('confirm')}"><label class="check"><input type="checkbox" data-action="confirm" ${f.confirm ? 'checked' : ''}>${f.status === 'Returned' ? 'I’ve addressed the reviewer’s feedback and checked my allergen declaration.' : 'I confirm this is my recipe or I have permission to share it, and I’ve checked the ingredients and allergen declaration.'}</label>${err('confirm')}
-          <div class="row" style="margin-top:14px"><button class="btn btn-primary">→ ${f.status === 'Returned' ? 'Resubmit for review' : 'Submit for review'}</button><span class="small muted">Your recipe becomes Submitted, not public yet.</span></div></section></div>
+          <div class="row" style="margin-top:14px"><button class="btn btn-primary">→ ${isFam ? (f.status === 'Family' ? 'Save family recipe' : 'Share with my family') : f.status === 'Returned' ? 'Resubmit for review' : 'Submit for review'}</button><span class="small muted">${isFam ? 'Automatic allergen checks still run. Your family sees it straight away.' : 'Your recipe becomes Submitted, not public yet.'}</span></div></section></div>
       <aside class="stack" style="position:sticky;top:96px"><div class="panel ${fe('image')}"><h2>Show us your pot</h2>
           ${img ? `<img src="${img}" alt="Recipe photo" style="border-radius:10px;aspect-ratio:1.4;object-fit:cover;width:100%">` : `<label class="dropzone" for="u-image" style="padding:30px 10px">${I.upload}<br>Add a photo of the finished dish *</label>`}
           ${f.image && f.image.name ? `<div class="tiny" style="margin-top:8px">${esc(f.image.name)}</div><div class="tiny muted">${f.image.size ? (f.image.size / 1048576).toFixed(1) + ' MB · ' + (f.image.size > R.RULES.MAX_IMAGE_BYTES ? 'Not uploaded' : 'JPG or PNG') : ''}</div>` : ''}
           ${e.image ? `<div class="note red" style="margin-top:10px">${I.alert}<div><b>${f.image && f.image.size > R.RULES.MAX_IMAGE_BYTES ? 'This photo is a little too large' : 'A photo is needed'}</b>${f.image && f.image.size > R.RULES.MAX_IMAGE_BYTES ? 'Choose a JPG or PNG that is 2 MB or smaller. Your recipe details have been kept.' : 'Add a photo of the finished dish.'}</div></div>` : ''}
           <label class="btn btn-white btn-sm" style="margin-top:10px" for="u-image">${I.upload} ${img ? 'Replace photo' : 'Choose photo'}</label><input type="file" id="u-image" accept="image/png,image/jpeg" hidden><p class="tiny muted">JPG or PNG, up to 2 MB. Use your own bright, clear food photo.</p></div>
         <div class="panel"><h2>Pass on the little kitchen secrets</h2><span style="display:block;width:30px;color:var(--green)">${I.notebook}</span><textarea class="textarea" data-bind="kitchen_note" placeholder="Add your personal touches here." style="margin-top:8px">${esc(f.kitchen_note)}</textarea></div></aside></div></form>
-      <a href="#creator" class="back">← Back to Creator Dashboard</a></div>`;
+      <a href="${backHref}" class="back">← ${backLabel}</a></div>`;
   }
   function submitted(r) {
+    if (r.status === 'Family') {
+      const fam = Store.db.families.find(f => f.family_id === r.family_id), cautions = r.flags.filter(f => f.code !== 'ALLERGEN_UNDECLARED');
+      return UI.modal(`<div class="center"><img src="${UI.photo(r)}" alt="" style="border-radius:12px;aspect-ratio:1.6;object-fit:cover;width:100%"><h2 style="margin-top:16px">On the family table.</h2>${UI.statusTag('Family')}
+        <p class="small" style="margin-top:12px">${esc(r.title)} is now shared with the ${esc(fam ? fam.name : 'family')} and its connected families. It does not go to the review queue and never appears in public search.</p>
+        ${cautions.length ? `<div class="note gold" style="text-align:left">${I.info}<div><b>Shown to your family as a caution</b>${cautions.map(f => esc(f.label)).join(' · ')}</div></div>` : ''}
+        <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="#family" data-close>Go to Family table</a><a class="btn btn-white" href="${UI.recipeHref(r)}" data-close>View recipe</a></div></div>`);
+    }
     UI.modal(`<div class="center"><img src="${UI.photo(r)}" alt="" style="border-radius:12px;aspect-ratio:1.6;object-fit:cover;width:100%"><h2 style="margin-top:16px">Ready for a second look.</h2>${UI.statusTag('Submitted')}
       <p class="small" style="margin-top:12px">${esc(r.title)} · ${esc(Store.currentUser().full_name)}<br>Submitted ${UI.dLong(r.submitted_at)}. An administrator will review the recipe, photo and allergen information before publishing.</p>
       ${r.flags.length ? `<div class="note gold" style="text-align:left">${I.info}<div><b>Flagged for a closer look</b>${r.flags.map(f => esc(f.label)).join(' · ')}. The administrator checks this before publishing.</div></div>` : ''}

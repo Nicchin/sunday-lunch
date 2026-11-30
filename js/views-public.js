@@ -74,7 +74,7 @@ const PublicViews = (() => {
     return `<div class="wrap"><section class="hero"><div><h1>Come nah, something good cooking!</h1><p class="lead">Make a good pot with recipes from kitchens across Trinidad &amp; Tobago.</p>
         <div class="search-panel"><h2>What can I cook?</h2>${modeToggle()}${Search.mode === 'ingredients' ? chipBox() : dishBox()}
           <div class="row between" style="margin-top:14px"><span class="tiny muted">${Search.mode === 'ingredients' ? `${Search.basket.length} of 10 ingredients · leftovers welcome` : 'Search every published recipe by name'}</span><button class="btn btn-primary" data-action="run-search">${I.search} Find recipes</button></div>${noticeHtml()}</div></div>
-      ${pelau ? `<div class="feature-photo"><img src="img/pelau-hero.jpg" alt="${esc(pelau.title)}"><span class="sprout">${I.sprout}</span><div class="float"><span class="tag gold">A Sunday staple</span><h3>${esc(pelau.title)}</h3><p class="small muted" style="margin:0 0 8px">${esc(UI.creatorName(db, pelau))}’s pelau could feed the whole lime.</p><a href="${UI.recipeHref(pelau)}" class="small">Pull up a chair →</a></div></div>` : ''}</section></div>
+      ${Carousel.html(db)}</section></div>
       <div class="band"><div class="wrap">${banner}</div></div>
       <div class="wrap"><section class="section"><h2>A taste of home in every pot</h2><p class="muted" style="margin:0 0 16px">From a bubbling callaloo to a well-browned pelau, we have your belly covered.</p>
         <div class="row" style="margin-bottom:20px;gap:8px">${HOME_CHIPS.map(([k, l]) => `<button class="pill ${homeChip === k ? 'on' : ''}" data-action="home-chip" data-k="${esc(k)}">${l}</button>`).join('')}</div>
@@ -115,7 +115,7 @@ const PublicViews = (() => {
   function recipe(slugId) {
     const db = Store.db, u = Store.currentUser();
     const r = db.recipes.find(x => UI.slug(x.recipe_id) === slugId);
-    if (!r || (r.status !== 'Published' && !(u && (u.user_id === r.creator_id || u.role === 'admin')))) return notFound();
+    if (!R.canViewRecipe(db, u, r)) return notFound();
     const unit = unitOverride || (u ? u.unit_preference : 'metric');
     const creator = db.users.find(x => x.user_id === r.creator_id);
     const rows = R.recipeIngredients(db, r.recipe_id);
@@ -131,12 +131,12 @@ const PublicViews = (() => {
     const allergenTxt = (r.allergens || []).length ? 'Contains: ' + r.allergens.map(R.allergenLabel).join(', ') : 'No major allergens declared';
     const crumb = `<a href="#home">Discover</a> / <a href="#" data-action="browse-cat" data-cat="${esc(r.category)}">${esc(r.category)}</a> / ${esc(r.title)}`;
     return `<div class="wrap"><a href="${document.referrer && Search.basket.length ? '#search' : '#search'}" class="back">← Back to Search Results</a><div class="tiny" style="margin:-6px 0 22px">${crumb}</div>
-      ${r.status !== 'Published' ? `<div class="note blue" style="margin-bottom:18px">${I.info}<div><b>Preview · ${r.status}</b>This recipe is not public and does not appear in search.</div></div>` : ''}
+      ${r.status === 'Family' ? familyNote(db, r) : r.status !== 'Published' ? `<div class="note blue" style="margin-bottom:18px">${I.info}<div><b>Preview · ${r.status}</b>This recipe is not public and does not appear in search.</div></div>` : ''}
       <section class="recipe-top"><div class="photo"><img src="${UI.photo(r, true)}" alt="${esc(r.title)}"></div><div>
         <div class="eyebrow">${esc(r.tagline || r.category)}</div><h1>${esc(r.title)}</h1><p class="muted" style="font-size:15px;margin:0 0 14px">${esc(r.description)}</p>
         <div class="row" style="gap:10px"><span style="width:26px;color:var(--muted)">${I.person}</span><div class="small">${esc(creator ? creator.full_name : '')}${creator && creator.is_verified ? '<div><span class="verified">✓ Verified creator</span></div>' : ''}</div></div>
         <div class="facts"><div>Prep<b>${r.prep_mins} min</b></div><div>Cook<b>${r.cook_mins} min${esc(r.time_note || '')}</b></div><div>Serves<b>${r.servings}</b></div></div>
-        <div class="row">${r.status === 'Published' ? `<button class="btn ${saved ? 'btn-white' : 'btn-primary'}" data-action="save" data-id="${r.recipe_id}" aria-pressed="${!!saved}">${saved ? I.bookmarkSaved + ' Saved' : I.bookmark + ' Save recipe'}</button><span class="small muted">${r.save_count} community saves</span>` : ''}</div>
+        <div class="row">${r.status === 'Published' || r.status === 'Family' ? `<button class="btn ${saved ? 'btn-white' : 'btn-primary'}" data-action="save" data-id="${r.recipe_id}" aria-pressed="${!!saved}">${saved ? I.bookmarkSaved + ' Saved' : I.bookmark + ' Save recipe'}</button><span class="small muted">${r.status === 'Family' ? 'Saved by ' + r.save_count + ' in the family' : r.save_count + ' community saves'}</span>` : ''}</div>
         ${r.calories ? `<div style="margin-top:12px"><span class="kcal-pill">${I.flame} Est. ${r.calories} kcal per serving</span></div>` : ''}
         ${r.video_url ? `<div style="margin-top:12px"><a class="btn btn-white btn-sm" href="${esc(r.video_url)}" target="_blank" rel="noopener">${I.play} Watch recipe video <span class="tiny muted">(external link)</span></a></div>` : ''}</div></section>
       <section class="recipe-body"><aside class="stack"><div class="panel"><h2>In the pot</h2><div class="row between small"><span>Ingredients for ${r.servings}</span><span class="tag green">${coreCount} core ingredients</span></div>
@@ -156,7 +156,7 @@ const PublicViews = (() => {
   let savedQuery = '', savedSort = 'saved';
   function saved() {
     const db = Store.db, u = Store.currentUser();
-    let list = db.saved_recipes.filter(s => s.user_id === u.user_id).map(s => ({ s, r: db.recipes.find(x => x.recipe_id === s.recipe_id) })).filter(x => x.r);
+    let list = db.saved_recipes.filter(s => s.user_id === u.user_id).map(s => ({ s, r: db.recipes.find(x => x.recipe_id === s.recipe_id) })).filter(x => x.r && R.canViewRecipe(db, u, x.r)); // a saved family recipe disappears if the viewer leaves the family
     const total = list.length;
     if (savedQuery) list = list.filter(x => R.normalizeTerm(x.r.title).includes(R.normalizeTerm(savedQuery)));
     list.sort(savedSort === 'name' ? (a, b) => a.r.title.localeCompare(b.r.title) : savedSort === 'quickest' ? (a, b) => R.totalTime(a.r) - R.totalTime(b.r) : (a, b) => a.s.saved_at.localeCompare(b.s.saved_at));
@@ -210,7 +210,8 @@ const PublicViews = (() => {
       <div class="field ${e.full_name ? 'has-error' : ''}"><label>Full name *</label><input class="input" name="full_name" value="${esc(v.full_name || '')}">${err('full_name')}</div>
       <div class="field ${e.email ? 'has-error' : ''}"><label>Email address *</label><input class="input" name="email" type="email" value="${esc(v.email || '')}">${e.email === 'exists' ? '<div class="err-text">This email is already registered. Log in or reset your password.</div>' : err('email')}</div>
       <div class="field ${e.password ? 'has-error' : ''}"><label>Password *</label><input class="input" name="password" type="password"><span class="hint">Use at least 8 characters, including a number.</span>${err('password')}</div>
-      <div class="field"><span class="label">How will you use Sunday Lunch?</span><div class="seg"><button type="button" class="${v.role !== 'creator' ? 'on' : ''}" data-action="reg-set" data-k="role" data-v="home_cook">Home cook</button><button type="button" class="${v.role === 'creator' ? 'on' : ''}" data-action="reg-set" data-k="role" data-v="creator">Content creator</button></div><span class="hint">A Home cook can discover and save. A Content creator can also upload and share.</span></div>
+      <div class="field ${e.confirm_password ? 'has-error' : ''}"><label>Confirm password *</label><input class="input" name="confirm_password" type="password">${err('confirm_password')}</div>
+      <div class="field"><span class="label">How will you use Sunday Lunch?</span><div class="seg"><button type="button" class="${v.role !== 'creator' ? 'on' : ''}" data-action="reg-set" data-k="role" data-v="home_cook">Home cook</button><button type="button" class="${v.role === 'creator' ? 'on' : ''}" data-action="reg-set" data-k="role" data-v="creator">Content creator</button></div><span class="hint">A Home cook can discover, save and share recipes with their family. A Content creator can also share recipes with the public. Administrator and Massy accounts are created by an administrator.</span></div>
       <div class="field"><span class="label">Preferred measurements</span><div class="seg"><button type="button" class="${v.unit_preference !== 'imperial' ? 'on' : ''}" data-action="reg-set" data-k="unit_preference" data-v="metric">Metric</button><button type="button" class="${v.unit_preference === 'imperial' ? 'on' : ''}" data-action="reg-set" data-k="unit_preference" data-v="imperial">Imperial</button></div><span class="hint">Local measures appear alongside both. Change this anytime.</span></div>
       <div class="field ${e.consent ? 'has-error' : ''}"><label class="check"><input type="checkbox" name="consent" ${v.consent ? 'checked' : ''}>I agree to the <a href="#guidelines">Community Guidelines</a> and <a href="#privacy">Privacy Policy</a>.</label>${err('consent')}</div>
       <button class="btn btn-primary" style="align-self:flex-start">→ Create my account</button><p class="tiny muted" style="margin:0">Already part of the family? Select Log In above.</p></form>`;
@@ -270,8 +271,58 @@ const PublicViews = (() => {
         <p class="tiny muted" style="margin:0">Please do not send passwords, payment details or other sensitive personal data. Share only what is needed to explain your request.</p><div class="err-text" id="contact-err"></div><button class="btn btn-primary" style="align-self:flex-start">Send message</button></form></div><a href="#home" class="back">← Back to Home</a></div>`;
   }
 
+
+  /* ---------- Family privacy (Final Project) ---------- */
+  function familyNote(db, r) {
+    const fam = db.families.find(f => f.family_id === r.family_id), cautions = (r.flags || []).filter(f => f.code !== 'ALLERGEN_UNDECLARED');
+    return `<div class="note green" style="margin-bottom:18px">${I.lock}<div><b>Family recipe · ${esc(fam ? fam.name : 'family')}</b>Only this family and the families it connects to can see it. Family recipes are not reviewed by a moderator and never appear in public search.
+      ${cautions.length ? `<div style="margin-top:6px">Automatic check: ${cautions.map(f => esc(f.label)).join(' · ')}. Read these notes before you cook.</div>` : ''}</div></div>`;
+  }
+  function family() {
+    const db = Store.db, u = Store.currentUser(), fam = Store.familyOf(u);
+    const head = `<div class="wrap"><a href="#home" class="back">← Back to Home</a><div class="eyebrow">Family table</div>`;
+    if (!fam) return head + `<h1>Keep the family recipes in the family</h1><p class="muted" style="max-width:720px">A family is one household. Recipes shared with the family stay private to its members and any family you choose to connect with, such as a married son or daughter’s household. They skip the public review queue because only people you trust can see them.</p>
+      <div class="grid g2" style="margin-top:18px"><form class="panel stack" data-form="fam-create"><h2>Start a family</h2><p class="small muted" style="margin:0">You become the family owner. You can invite members with a family code and connect to other families.</p><div class="field"><label for="fam-name">Family name</label><input class="input" id="fam-name" name="name" placeholder="e.g. Ramdial Family"></div><button class="btn btn-primary" style="align-self:flex-start">Start my family</button></form>
+        <form class="panel stack" data-form="fam-join"><h2>Join a family</h2><p class="small muted" style="margin:0">Ask the family owner for their family code. Each account belongs to one family at a time.</p><div class="field"><label for="fam-code">Family code</label><input class="input" id="fam-code" name="code" placeholder="e.g. CHIN-4821" style="text-transform:uppercase"></div><button class="btn btn-white" style="align-self:flex-start">Join family</button></form></div>
+      <a href="#home" class="back">← Back to Home</a></div>`;
+    const owner = fam.owner_id === u.user_id, members = db.users.filter(x => x.family_id === fam.family_id).sort((a, b) => (b.user_id === fam.owner_id) - (a.user_id === fam.owner_id) || a.full_name.localeCompare(b.full_name));
+    const linkIds = R.connectedFamilyIds(db, fam.family_id).slice(1), links = linkIds.map(id => db.families.find(f => f.family_id === id)).filter(Boolean);
+    const incoming = db.family_requests.filter(q => q.to_family === fam.family_id && q.status === 'Waiting'), outgoing = db.family_requests.filter(q => q.from_family === fam.family_id && q.status === 'Waiting');
+    const famName = id => (db.families.find(f => f.family_id === id) || {}).name || 'A family';
+    const recipes = R.familyRecipesFor(db, u).sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
+    const canShare = u.role === 'creator' || u.role === 'home_cook';
+    return head + `<div class="row between" style="align-items:flex-end;margin-bottom:20px"><div><h1 style="margin:0">${esc(fam.name)}</h1><div class="muted small">${members.length} member${members.length === 1 ? '' : 's'} · ${links.length} connected famil${links.length === 1 ? 'y' : 'ies'} · ${owner ? 'You own this family' : 'Owner: ' + esc(UI.creatorName(db, { creator_id: fam.owner_id }))}</div></div>
+        ${canShare ? `<a class="btn btn-primary" href="#upload">${I.plus} Share a family recipe</a>` : ''}</div>
+      <section class="section" style="padding-top:0"><h2>Family recipes</h2><p class="muted small" style="margin:0 0 14px">Recipes from your family and the families you connect to directly. They are private and are not reviewed by a moderator.</p>
+        <div class="grid g3">${recipes.map(r => `<div>${UI.card(db, r)}<div class="tiny muted" style="margin-top:6px">${esc(famName(r.family_id))}${r.creator_id === u.user_id ? ` · <a href="#edit-${UI.slug(r.recipe_id)}">Edit</a>` : ''}</div></div>`).join('') || '<p class="muted">No family recipes yet. Share the first one.</p>'}</div></section>
+      <div class="grid g2" style="margin-top:8px;align-items:start">
+        <div class="panel"><h2>Members</h2><table class="t"><tbody>${members.map(m => `<tr><td><span class="avatar" style="display:inline-grid;margin-right:8px;background:var(--green-tint)">${UI.initials(m.full_name)}</span>${esc(m.full_name)}${m.user_id === u.user_id ? ' (you)' : ''}</td><td class="small">${m.user_id === fam.owner_id ? '<span class="tag green">Owner</span>' : 'Member'}</td>
+          <td class="small" style="text-align:right">${owner && m.user_id !== u.user_id ? `<button class="link-btn" data-action="fam-owner" data-id="${m.user_id}">Make owner</button> · <button class="link-btn" data-action="fam-remove" data-id="${m.user_id}" style="color:var(--red)">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table>
+          <div class="note gold" style="margin-top:14px">${I.info}<div><b>Family code · ${esc(fam.invite_code)}</b>Anyone with this code can join as a member. Share it only with your household. <button class="link-btn tiny" data-action="fam-copy" data-code="${esc(fam.invite_code)}">Copy code</button></div></div>
+          <button class="link-btn small" data-action="fam-leave" style="margin-top:12px;color:var(--red)">Leave this family</button></div>
+        <div class="panel"><h2>Connected families</h2><p class="small muted" style="margin:0 0 10px">Connected families see each other’s family recipes. Connections are direct only: families connected to them do not see yours.</p>
+          ${links.length ? `<table class="t"><tbody>${links.map(l => `<tr><td>${esc(l.name)}</td><td class="small muted">${db.users.filter(x => x.family_id === l.family_id).length} members</td><td style="text-align:right">${owner ? `<button class="link-btn small" data-action="fam-disconnect" data-id="${l.family_id}">Disconnect</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">No connected families yet.</p>'}
+          ${incoming.length ? `<h3 style="margin-top:16px">Waiting for your answer</h3>${incoming.map(q => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><span class="small">${esc(famName(q.from_family))} would like to connect · ${UI.dShort(q.requested_at)}</span>${owner ? `<span class="row" style="gap:6px"><button class="btn btn-primary btn-sm" data-action="fam-accept" data-id="${q.request_id}">Accept</button><button class="btn btn-white btn-sm" data-action="fam-decline" data-id="${q.request_id}">Decline</button></span>` : '<span class="tiny muted">The owner decides</span>'}</div>`).join('')}` : ''}
+          ${outgoing.length ? `<p class="tiny muted" style="margin-top:10px">Sent and waiting: ${outgoing.map(q => esc(famName(q.to_family))).join(', ')}</p>` : ''}
+          ${owner ? `<form class="stack" data-form="fam-connect" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><div class="field"><label for="fam-connect">Connect another family</label><input class="input" id="fam-connect" name="code" placeholder="Their family code, e.g. RAMD-7350" style="text-transform:uppercase"><span class="hint">Their owner must accept before any recipes are shared.</span></div><button class="btn btn-white btn-sm" style="align-self:flex-start">Send request</button></form>` : '<p class="tiny muted" style="margin-top:12px">Only the family owner can connect or disconnect families.</p>'}</div></div>
+      <a href="#home" class="back">← Back to Home</a></div>`;
+  }
+
+  /* ---------- Change password (required for new staff accounts) ---------- */
+  let pwErrors = {};
+  function setPwErrors(e) { pwErrors = e || {}; }
+  function changePassword() {
+    const u = Store.currentUser(), e = pwErrors, err = k => e[k] ? `<div class="err-text">${esc(e[k])}</div>` : '';
+    return `<div class="wrap" style="max-width:620px"><div class="panel" style="margin-top:40px"><div class="eyebrow">${esc(UI.roleLabel[u.role])} · ${esc(u.email)}</div><h1 style="font-size:34px">${u.must_change_password ? 'Choose your own password' : 'Change password'}</h1>
+      ${u.must_change_password ? `<div class="note gold">${I.lock}<div><b>Temporary password in use</b>This account was created by an administrator with the temporary password. Choose a new one before you continue.</div></div>` : ''}
+      <form class="stack" data-form="change-password" novalidate style="margin-top:14px"><div class="field ${e.current ? 'has-error' : ''}"><label>Current password</label><input class="input" type="password" name="current" autocomplete="current-password">${err('current')}</div>
+        <div class="field ${e.next ? 'has-error' : ''}"><label>New password</label><input class="input" type="password" name="next" autocomplete="new-password"><span class="hint">At least 8 characters, including a number. It can’t be “password”.</span>${err('next')}</div>
+        <div class="field ${e.confirm ? 'has-error' : ''}"><label>Confirm new password</label><input class="input" type="password" name="confirm" autocomplete="new-password">${err('confirm')}</div>
+        <div class="row"><button class="btn btn-primary">Save new password</button>${u.must_change_password ? '<button type="button" class="btn btn-white" data-action="logout">Sign out</button>' : `<a class="btn btn-white" href="${UI.homeFor(u.role)}">Cancel</a>`}</div></form></div></div>`;
+  }
+
   function notFound() { return `<div class="wrap"><div class="panel empty" style="margin-top:40px"><span class="pot">${I.pot}</span><h2>We couldn’t find that page.</h2><p class="muted">The recipe may still be waiting for review.</p><a class="btn btn-primary" href="#home">Back to Home</a></div></div>`; }
 
-  return { home, search, recipe, saved, profile, authView, about, guidelines, privacy, contact, notFound, suggestions, addTerm, runSearch, setUnit, setHomeChip, setSaved, profileState,
+  return { family, changePassword, setPwErrors, home, search, recipe, saved, profile, authView, about, guidelines, privacy, contact, notFound, suggestions, addTerm, runSearch, setUnit, setHomeChip, setSaved, profileState,
     auth: () => auth, setAuth: s => { auth = { ...auth, ...s }; }, setContactTopic: t => { contactTopic = t; } };
 })();

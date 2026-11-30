@@ -72,7 +72,7 @@ const UI = (() => {
     const m = r.match;
     const pantry = R.recipeIngredients(db, r.recipe_id).filter(ri => !ri.is_core).slice(0, 3).map(ri => ingName(db, ri.ingredient_id));
     return `<article class="card">
-      <div class="thumb" data-go="${recipeHref(r)}"><img src="${photo(r)}" alt="${esc(r.title)}" loading="lazy"></div>
+      <div class="thumb" data-go="${recipeHref(r)}"><img src="${photo(r)}" alt="${esc(r.title)}" loading="lazy">${r.status === 'Family' ? '<span class="fam-tag">Family only</span>' : ''}</div>
       <div class="body">
         ${m ? `<div class="matchrow"><span class="match-pill">${m.score}% match</span><span class="tiny muted">${m.matchedCount}/${m.coreCount} core ingredients</span></div>` : (opts.kcalTop !== false && r.calories ? `<div class="kcal">Est. ${r.calories} kcal per serving</div>` : '')}
         <h3 data-go="${recipeHref(r)}">${esc(r.title)}</h3><div class="by">${by}</div>
@@ -80,11 +80,11 @@ const UI = (() => {
           <div class="pantry">Pantry extras: ${esc(pantry.join(', '))} · not scored</div>${r.calories ? `<div class="pantry" style="color:var(--ink)">Est. ${r.calories} kcal/serving</div>` : ''}` : ''}
         ${opts.kcalBelow && r.calories ? `<div class="tiny" style="margin-top:6px">${r.calories} kcal · est. per serving</div>` : ''}
         <div class="foot"><a class="link-arrow" href="${recipeHref(r)}">View recipe →</a>
-          ${r.status === 'Published' ? `<button class="btn btn-sm save-btn ${saved ? 'saved' : ''}" data-action="save" data-id="${r.recipe_id}" aria-pressed="${!!saved}">${saved ? I.bookmarkSaved + ' Saved' : I.bookmark + ' Save'}</button>` : ''}</div>
+          ${r.status === 'Published' || r.status === 'Family' ? `<button class="btn btn-sm save-btn ${saved ? 'saved' : ''}" data-action="save" data-id="${r.recipe_id}" aria-pressed="${!!saved}">${saved ? I.bookmarkSaved + ' Saved' : I.bookmark + ' Save'}</button>` : ''}</div>
       </div></article>${opts.removable ? `<button class="link-btn below-card" data-action="unsave-confirm" data-id="${r.recipe_id}">Remove from saved recipes</button>` : ''}`;
   }
 
-  function statusTag(s) { return `<span class="tag status-${s}">${s}</span>`; }
+  function statusTag(s) { return `<span class="tag status-${s}">${s === 'Family' ? 'Family only' : s}</span>`; }
 
   /* ---------- toasts and dialogs ---------- */
   function toast(title, text, kind) {
@@ -110,16 +110,17 @@ const UI = (() => {
     const u = Store.currentUser();
     const a = (href, label, keys) => `<a href="${href}" class="${keys.includes(route) ? 'active' : ''}">${label}</a>`;
     let nav = a('#home', 'Discover', ['home', 'recipe', 'about', 'guidelines', 'privacy', 'contact', 'occasions']) + a('#search', 'What can I cook?', ['search']) + a('#saved', 'Saved recipes', ['saved', 'profile']);
+    if (u && (u.role === 'home_cook' || u.role === 'creator')) nav += a('#family', 'Family', ['family']);
     if (u && u.role === 'creator') nav += a('#creator', 'Creator kitchen', ['creator', 'upload', 'edit']);
     if (u && u.role === 'admin') nav += a('#moderation', 'Admin dashboard', []);
     if (u && u.role === 'massy') nav += a('#demand', 'Demand dashboard', []);
     const right = u
       ? `<div class="user-menu"><button class="user-chip" data-action="menu" aria-haspopup="true"><span class="avatar">${initials(u.full_name)}</span>${esc(u.full_name)} <span style="font-size:11px">⌄</span></button>
           <div class="menu" id="user-menu"><div class="head">${esc(u.full_name)}<div class="tiny muted">${roleLabel[u.role]} · ${esc(u.email)}</div></div>
-            ${u.role === 'home_cook' || u.role === 'creator' ? '<a href="#profile">Your profile</a><a href="#saved">Saved recipes</a>' : ''}${u.role === 'creator' ? '<a href="#creator">Creator kitchen</a><a href="#upload">Share a recipe</a>' : ''}
-            ${u.role === 'admin' ? '<a href="#moderation">Admin dashboard</a>' : ''}${u.role === 'massy' ? '<a href="#demand">Demand dashboard</a>' : ''}<button data-action="logout">Sign out</button></div></div>`
+            ${u.role === 'home_cook' || u.role === 'creator' ? '<a href="#profile">Your profile</a><a href="#saved">Saved recipes</a><a href="#family">Family table</a>' : ''}${u.role === 'creator' ? '<a href="#creator">Creator kitchen</a><a href="#upload">Share a recipe</a>' : ''}
+            ${u.role === 'admin' ? '<a href="#moderation">Admin dashboard</a>' : ''}${u.role === 'massy' ? '<a href="#demand">Demand dashboard</a>' : ''}<a href="#change-password">Change password</a><button data-action="logout">Sign out</button></div></div>`
       : `<a href="#login" class="login">Log in</a><a href="#register" class="btn-join">Join the table</a>`;
-    return `<header class="site-header"><div class="wrap"><a href="#home" class="logo">${I.sprout}Sunday Lunch</a>${Store.clockIsSet() ? `<span class="proto-date">Test date ${dShort(iso(Store.today()))}</span>` : ''}
+    return `<header class="site-header"><div class="wrap"><a href="#home" class="logo"><span class="sprout-logo" aria-hidden="true">${I.sprout}</span>Sunday Lunch</a>${Store.clockIsSet() ? `<span class="proto-date">Test date ${dShort(iso(Store.today()))}</span>` : ''}
       <nav class="main-nav" aria-label="Main">${nav}</nav><div class="head-actions">${right}</div></div></header>`;
   }
   function footer() {
@@ -136,10 +137,10 @@ const UI = (() => {
     const links = massy
       ? a('#demand', 'bars', 'Ingredient Demand', 'demand') + a('#seasonal-demand', 'trend', 'Seasonal Demand', 'seasonal-demand') + a('#massy-unmatched', 'search', 'Unmatched Searches', 'massy-unmatched')
       : a('#admin-messages', 'inbox', 'Creator Messages', 'admin-messages', unread) + a('#moderation', 'clip', 'Moderation', 'moderation', waiting) + a('#data', 'db', 'Data management', 'data')
-        + a('#mod-summary', 'bars', 'Moderation Summary', 'mod-summary') + a('#creator-activity', 'people', 'Creator Activity', 'creator-activity');
+        + a('#mod-summary', 'bars', 'Moderation Summary', 'mod-summary') + a('#creator-activity', 'people', 'Creator Activity', 'creator-activity') + a('#accounts', 'lock', 'Staff accounts', 'accounts');
     return `<div class="admin"><aside class="side"><a href="#home" class="logo">Sunday Lunch</a><div class="role">${massy ? 'Massy administrator' : 'Platform administrator'}</div>
       <nav aria-label="Administrator">${links}</nav><hr><div class="who">${I.person}<div>${esc(u.full_name)}<div class="tiny" style="opacity:.8">${massy ? 'Massy Stores' : 'Administrator'}</div></div></div>
-      <a class="nav" href="#home" style="margin-top:10px;font-size:13px">View public site</a><button class="signout" data-action="logout">Sign out</button></aside>
+      <a class="nav" href="#home" style="margin-top:10px;font-size:13px">View public site</a><a class="nav" href="#change-password" style="font-size:13px">Change password</a><button class="signout" data-action="logout">Sign out</button></aside>
       <main class="admin-main" id="main">${html}<div class="admin-foot">Sunday Lunch administration · <a href="#privacy">Privacy Policy</a> · ${dLong(iso(Store.today()))}</div></main></div>`;
   }
 
@@ -155,4 +156,46 @@ const UI = (() => {
   }
 
   return { esc, slug, recipeHref, initials, first, iso, dLong, dShort, dNoYear, time12, roleLabel, homeFor, totalLabel, I, photo, creatorName, ingName, cap, card, statusTag, toast, modal, closeModal, header, footer, adminFrame, protoTools };
+})();
+
+
+/* ---------- Home page carousel (Final Project) ----------
+   Shows up to five published recipes that have a real photo, most saved first. It moves every 6 seconds,
+   pauses while the pointer or keyboard focus is on it, and stays still for people who ask for reduced motion. */
+const Carousel = (() => {
+  let idx = 0, paused = false, timer = null;
+  const reduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  function slides(db) {
+    return db.recipes.filter(r => r.status === 'Published' && /^img\//.test(r.hero || r.image || '')).sort((a, b) => b.save_count - a.save_count).slice(0, 5);
+  }
+  function html(db) {
+    const list = slides(db); if (!list.length) return '';
+    if (idx >= list.length) idx = 0;
+    const { esc, I } = UI;
+    const lines = { r_pelau: 'could feed the whole lime.', r_callaloo: 'is Sunday in a pot.', r_macpie: 'is the first dish gone at every lime.', r_sorrel: 'tastes like Christmas morning.' };
+    return `<div class="feature-photo carousel" role="region" aria-roledescription="carousel" aria-label="Featured recipes">
+      ${list.map((r, n) => `<div class="slide ${n === idx ? 'on' : ''}" role="group" aria-roledescription="slide" aria-label="${n + 1} of ${list.length}: ${esc(r.title)}" ${n === idx ? '' : 'aria-hidden="true"'}>
+        <img ${n === idx ? 'src' : 'data-src'}="${r.recipe_id === 'r_pelau' ? 'img/pelau-hero.jpg' : (r.hero || r.image)}" alt="${esc(r.title)}">
+        <div class="float"><span class="tag gold">${esc(n === 0 ? 'A Sunday staple' : (r.tagline || r.category))}</span><h3>${esc(r.title)}</h3><p class="small muted" style="margin:0 0 8px">${esc(UI.first(UI.creatorName(db, r)))}’s ${esc(r.title.split(' ').slice(-1)[0].toLowerCase())} ${lines[r.recipe_id] || 'is worth a try this week.'}</p><a href="${UI.recipeHref(r)}" class="small" ${n === idx ? '' : 'tabindex="-1"'}>Pull up a chair →</a></div></div>`).join('')}
+      <span class="sprout">${I.sprout}</span>
+      ${list.length > 1 ? `<div class="car-ctrl"><button class="car-arrow" data-action="car-prev" aria-label="Previous recipe">‹</button>
+        <div class="dots">${list.map((r, n) => `<button class="dot ${n === idx ? 'on' : ''}" data-action="car-go" data-n="${n}" aria-label="Show ${esc(r.title)}" aria-current="${n === idx}"></button>`).join('')}</div>
+        <button class="car-arrow" data-action="car-next" aria-label="Next recipe">›</button><button class="car-arrow car-pause" data-action="car-pause" aria-label="${paused ? 'Play' : 'Pause'} slideshow">${paused ? '▶' : '❚❚'}</button></div>` : ''}</div>`;
+  }
+  // Only the photo on show is downloaded with the page. The next photo loads just before it is needed (issue I2).
+  function warm(el, n) { const ss = el.querySelectorAll('.slide img'); [n, (n + 1) % ss.length].forEach(k => { const im = ss[k]; if (im && im.dataset.src && !im.getAttribute('src')) im.src = im.dataset.src; }); }
+  function paint() {
+    const el = document.querySelector('.carousel'); if (!el) return; warm(el, idx);
+    el.querySelectorAll('.slide').forEach((s, n) => { s.classList.toggle('on', n === idx); if (n === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); const a = s.querySelector('a'); if (a) { if (n === idx) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } });
+    el.querySelectorAll('.dot').forEach((d, n) => { d.classList.toggle('on', n === idx); d.setAttribute('aria-current', n === idx); });
+  }
+  function count() { const el = document.querySelector('.carousel'); return el ? el.querySelectorAll('.slide').length : 0; }
+  function go(n) { const c = count(); if (!c) return; idx = (n + c) % c; paint(); }
+  function step(d) { go(idx + d); }
+  function togglePause() { paused = !paused; const b = document.querySelector('.car-pause'); if (b) { b.textContent = paused ? '▶' : '❚❚'; b.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' slideshow'); } }
+  function start() {
+    if (timer) return;
+    timer = setInterval(() => { const el = document.querySelector('.carousel'); if (el) warm(el, idx); if (!el || paused || reduce() || el.matches(':hover') || el.contains(document.activeElement)) return; step(1); }, 6000);
+  }
+  return { html, go, step, togglePause, start, slides };
 })();

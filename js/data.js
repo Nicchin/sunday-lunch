@@ -355,3 +355,34 @@ SEED.messages = [
   { from: 'devon', category: 'Question', subject: 'Badge eligibility', at: '2026-11-05T20:41:00', reply: null,
     body: 'I think I have reached 5 recipes and 25 saves now. How long before the badge shows on my recipes?' }
 ];
+
+/* ---------- families, family_links and family recipes (Final Project) ----------
+   A family is one household unit. Recipes marked Family are seen only by the family and the families it connects to.
+   The Chin and Ramdial families are connected. The Ramdial and Ali families are connected.
+   The Chin family does not see Ali family recipes, because connections are direct only. */
+SEED.families = [
+  { key: 'chin', name: 'Chin Family', owner: 'creator', code: 'CHIN-4821', members: ['creator', 'cook2', 'cook5'], since: '2026-11-20' },
+  { key: 'ramdial', name: 'Ramdial Family', owner: 'homecook', code: 'RAMD-7350', members: ['homecook', 'cook8'], since: '2026-11-21' },
+  { key: 'ali', name: 'Ali Family', owner: 'cook12', code: 'ALIF-2694', members: ['cook12', 'cook13'], since: '2026-11-22' },
+  { key: 'mohammed', name: 'Mohammed Family', owner: 'cook20', code: 'MOHD-5108', members: ['cook20'], since: '2026-11-24' }
+];
+SEED.familyLinks = [['chin', 'ramdial', '2026-11-22T18:00:00'], ['ramdial', 'ali', '2026-11-23T12:30:00']];
+SEED.familyRequests = [{ from: 'mohammed', to: 'chin', at: '2026-11-27T16:10:00' }];
+SEED.recipeRows.push(
+  { key: 'granny_blackcake', title: 'Granny Chin’s Black Cake', creator: 'creator', family: 'chin', status: 'Family', submitted: '2026-11-25T19:00:00', category: 'Bakes & roasts', tagline: 'Family recipe · Christmas', prep: 30, cook: 150, servings: 16, calories: 410,
+    occasions: ['christmas'], allergens: ['gluten', 'eggs', 'milk'],
+    description: 'The black cake Granny made every December, written down before the recipe card faded.', dietary: 'Contains wheat, eggs and milk. Contains rum.', note: 'Granny soaked the fruit from October. Two weeks is the least you can get away with.', storage: 'Wrap well; keeps for weeks.',
+    ings: [[450, 'g', 'raisins', 'soaked in rum', '3 cups', true], [250, 'g', 'flour', '', '2 cups', true], [250, 'g', 'butter', 'softened', '1 cup', true], [6, 'whole', 'eggs', '', '6 eggs', true],
+      [250, 'ml', 'rum', 'for soaking', '1 cup', false], [3, 'g', 'mixed_spice', '', '1 tsp', false]],
+    steps: [['Soak the fruit', 'Blend the soaked fruit until it is almost smooth.', null], ['Cream and fold', 'Cream the butter and sugar, beat in the eggs one at a time, then fold in the flour, spice and fruit.', null], ['Bake low and slow', 'Bake at 150°C / 300°F for about two and a half hours. Brush with rum while warm.', null]] },
+  { key: 'ramdial_coconutbake', title: 'Kezia’s Saturday Coconut Bake', creator: 'homecook', family: 'ramdial', status: 'Family', submitted: '2026-11-26T08:30:00', category: 'Bakes & roasts', tagline: 'Family recipe · Saturday breakfast', prep: 20, cook: 35, servings: 8, calories: 260,
+    occasions: ['sunday'], allergens: ['gluten', 'milk'],
+    description: 'The bake the Ramdial house wakes up to on a Saturday, best with buljol on the side.', dietary: 'Contains wheat and milk.', note: 'Grate the coconut fresh if you can. The bake is softer for it.', storage: 'Best eaten the same day.',
+    ings: [[500, 'g', 'flour', '', '4 cups', true], [100, 'g', 'coconut', 'freshly grated', '1 cup', true], [55, 'g', 'butter', 'cold', '¼ cup', false], [10, 'g', 'baking_powder', '', '2 tsp', false]],
+    steps: [['Rub in', 'Rub the butter into the flour and baking powder, then stir in the coconut.', null], ['Knead and rest', 'Add water a little at a time to make a soft dough. Rest for 15 minutes.', null], ['Bake', 'Press into a round and bake at 190°C / 375°F until golden underneath.', null]] },
+  { key: 'ali_sawine', title: 'Ali Family Sawine', creator: 'cook12', family: 'ali', status: 'Family', submitted: '2026-11-26T15:00:00', category: 'Drinks & sweets', tagline: 'Family recipe · Eid', prep: 10, cook: 25, servings: 10, calories: 300,
+    occasions: ['eid'], allergens: ['gluten', 'milk'],
+    description: 'Vermicelli simmered in spiced milk, the way the Ali family serves it at Eid.', dietary: 'Contains wheat and milk.', note: 'Toast the vermicelli in ghee until it smells nutty.', storage: 'Refrigerate and eat within 2 days.',
+    ings: [[200, 'g', 'macaroni', 'fine vermicelli', '1 pack', true], [410, 'ml', 'evaporated_milk', '', '1 tin', true], [395, 'g', 'condensed_milk', '', '1 tin', false], [3, 'g', 'cardamom', 'crushed', '1 tsp', false]],
+    steps: [['Toast', 'Toast the vermicelli in a little ghee until golden.', null], ['Simmer', 'Add the milks and cardamom. Simmer gently until thick.', null]] }
+);

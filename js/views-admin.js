@@ -187,9 +187,30 @@ const AdminViews = (() => {
       <table class="t" style="margin-top:18px"><thead><tr><th>Search term</th><th class="num">Times searched</th><th>Last searched</th></tr></thead><tbody>${rows.map(x => `<tr><td>${esc(x.term)}</td><td class="num">${x.count}</td><td>${UI.dShort(x.last)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">No unmatched searches in this period.</td></tr>'}</tbody></table></div>`);
   }
 
-  return { moderation, data, messages, afterMessagesRender, modSummary, creatorActivity, demand, seasonalDemand, massyUnmatched, rangeOf, setRange, REASONS,
+
+  /* ---------- Staff accounts (Final Project): only an administrator creates Administrator and Massy accounts ---------- */
+  let staffErr = {}, staffVals = {};
+  function accounts() {
+    const db = Store.db, me = Store.currentUser(), e = staffErr, v = staffVals, err = k => e[k] ? `<div class="err-text">${esc(e[k])}</div>` : '';
+    const staff = db.users.filter(u => u.role === 'admin' || u.role === 'massy').sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    const counts = { home_cook: db.users.filter(u => u.role === 'home_cook').length, creator: db.users.filter(u => u.role === 'creator').length };
+    return UI.adminFrame('accounts', `${head('Staff accounts', 'Create Administrator and Massy accounts. Home cooks and content creators sign themselves up on the Create Account page.')}<h1 style="font-size:34px;margin:0 0 16px">Staff accounts</h1>
+      <div class="grid g2" style="align-items:start"><form class="panel stack" data-form="staff" novalidate><h2>Create a staff account</h2>
+        <div class="field ${e.full_name ? 'has-error' : ''}"><label>Full name *</label><input class="input" name="full_name" value="${esc(v.full_name || '')}">${err('full_name')}</div>
+        <div class="field ${e.email ? 'has-error' : ''}"><label>Work email *</label><input class="input" name="email" type="email" value="${esc(v.email || '')}">${err('email')}</div>
+        <div class="field ${e.role ? 'has-error' : ''}"><label>Account type *</label><select class="select" name="role"><option value="massy" ${v.role !== 'admin' ? 'selected' : ''}>Massy administrator · demand reports only</option><option value="admin" ${v.role === 'admin' ? 'selected' : ''}>Platform administrator · moderation and data</option></select>${err('role')}</div>
+        <div class="note gold">${I.lock}<div><b>Temporary password: password</b>The new account starts with this password and must choose its own the first time it signs in. Share it with the person directly.</div></div>
+        <button class="btn btn-primary btn-serif" style="align-self:flex-start">Create account</button></form>
+        <div class="panel"><h2>Who can create which account</h2><table class="t"><thead><tr><th>Account type</th><th>Created by</th><th>Accounts</th></tr></thead><tbody>
+          <tr><td>Home cook</td><td class="small">The person, on Create Account</td><td>${counts.home_cook}</td></tr><tr><td>Content creator</td><td class="small">The person, on Create Account or by switching from Home cook</td><td>${counts.creator}</td></tr>
+          <tr><td>Massy administrator</td><td class="small">An existing Platform administrator only</td><td>${staff.filter(u => u.role === 'massy').length}</td></tr><tr><td>Platform administrator</td><td class="small">An existing Platform administrator only</td><td>${staff.filter(u => u.role === 'admin').length}</td></tr></tbody></table></div></div>
+      <div class="panel" style="margin-top:22px"><h2>Staff accounts</h2><table class="t"><thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Created</th><th>Password</th></tr></thead><tbody>
+        ${staff.map(u => `<tr><td>${esc(u.full_name)}${u.user_id === me.user_id ? ' (you)' : ''}</td><td class="small">${esc(u.email)}</td><td class="small">${esc(UI.roleLabel[u.role])}</td><td class="small">${UI.dShort(u.created_at)}${u.created_by ? ' · by ' + esc(who(u.created_by)) : ''}</td><td>${u.must_change_password ? '<span class="tag gold">Temporary · change due</span>' : '<span class="tag green">Set by user</span>'}</td></tr>`).join('')}</tbody></table></div>`);
+  }
+
+  return { accounts, moderation, data, messages, afterMessagesRender, modSummary, creatorActivity, demand, seasonalDemand, massyUnmatched, rangeOf, setRange, REASONS,
     state: () => ({ queueFilter, selected, draft, nameFilter, editing, edit, editErr, openMsg, msgFilter, replyDraft }),
     set: o => { if ('queueFilter' in o) queueFilter = o.queueFilter; if ('selected' in o) selected = o.selected; if ('nameFilter' in o) nameFilter = o.nameFilter; if ('editing' in o) { editing = o.editing; edit = null; editErr = null; }
-      if ('editErr' in o) editErr = o.editErr; if ('openMsg' in o) { openMsg = o.openMsg; replyDraft = ''; } if ('msgFilter' in o) msgFilter = o.msgFilter; if ('replyDraft' in o) replyDraft = o.replyDraft; },
+      if ('editErr' in o) editErr = o.editErr; if ('openMsg' in o) { openMsg = o.openMsg; replyDraft = ''; } if ('msgFilter' in o) msgFilter = o.msgFilter; if ('replyDraft' in o) replyDraft = o.replyDraft; if ('staffErr' in o) staffErr = o.staffErr; if ('staffVals' in o) staffVals = o.staffVals; },
     draft: () => draft, edit: () => edit };
 })();

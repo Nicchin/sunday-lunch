@@ -3,10 +3,11 @@
 const App = (() => {
   const R = SundayRules, { esc, I } = UI;
   const PUBLIC = ['home', 'search', 'recipe', 'login', 'register', 'about', 'guidelines', 'privacy', 'contact'];
-  const ACCESS = { saved: ['home_cook', 'creator'], profile: ['home_cook', 'creator'], creator: ['creator'], upload: ['creator'], edit: ['creator'],
+  const ACCESS = { saved: ['home_cook', 'creator'], profile: ['home_cook', 'creator'], creator: ['creator'], upload: ['creator', 'home_cook'], edit: ['creator', 'home_cook'],
+    family: ['home_cook', 'creator'], accounts: ['admin'], 'change-password': ['home_cook', 'creator', 'admin', 'massy'],
     moderation: ['admin'], data: ['admin'], 'admin-messages': ['admin'], 'mod-summary': ['admin'], 'creator-activity': ['admin'],
     demand: ['massy'], 'seasonal-demand': ['massy'], 'massy-unmatched': ['massy'] };
-  const ADMIN_ROUTES = ['moderation', 'data', 'admin-messages', 'mod-summary', 'creator-activity', 'demand', 'seasonal-demand', 'massy-unmatched'];
+  const ADMIN_ROUTES = ['accounts', 'moderation', 'data', 'admin-messages', 'mod-summary', 'creator-activity', 'demand', 'seasonal-demand', 'massy-unmatched'];
   const charts = [];
   const take = k => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch (e) { return null; } };
   const keep = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { } };
@@ -19,9 +20,11 @@ const App = (() => {
       if (!u) { PublicViews.setAuth({ notice: 'Please log in to continue.', loginError: false }); keep('after-login', location.hash); location.hash = '#login'; return; }
       if (!ACCESS[route].includes(u.role)) { UI.toast('That page belongs to another account type', 'You are back on your own dashboard.', 'err'); location.hash = UI.homeFor(u.role); return; } // EX09
     } else if (!PUBLIC.includes(route)) { draw(route, PublicViews.notFound()); return; }
+    if (u && u.must_change_password && route !== 'change-password') { location.hash = '#change-password'; return; } // new staff accounts start with a temporary password
     if ((route === 'login' || route === 'register') && u) { location.hash = UI.homeFor(u.role); return; }
     const V = { home: () => PublicViews.home(), search: () => PublicViews.search(), recipe: () => PublicViews.recipe(arg), saved: () => PublicViews.saved(), profile: () => PublicViews.profile(),
       login: () => PublicViews.authView('login'), register: () => PublicViews.authView('register'), about: () => PublicViews.about(), guidelines: () => PublicViews.guidelines(), privacy: () => PublicViews.privacy(), contact: () => PublicViews.contact(),
+      family: () => PublicViews.family(), 'change-password': () => PublicViews.changePassword(), accounts: () => AdminViews.accounts(),
       creator: () => CreatorViews.dashboard(), upload: () => CreatorViews.upload(null), edit: () => CreatorViews.upload(arg),
       moderation: () => AdminViews.moderation(), data: () => AdminViews.data(), 'admin-messages': () => AdminViews.messages(), 'mod-summary': () => AdminViews.modSummary(), 'creator-activity': () => AdminViews.creatorActivity(),
       demand: () => AdminViews.demand(), 'seasonal-demand': () => AdminViews.seasonalDemand(), 'massy-unmatched': () => AdminViews.massyUnmatched() };
@@ -32,15 +35,24 @@ const App = (() => {
   function rerender() { render(true); }
   function draw(route, html) {
     const admin = ADMIN_ROUTES.includes(route);
+    document.body.classList.toggle('vines', !admin);
     document.getElementById('app').innerHTML = (admin ? html : UI.header(route) + `<main id="main">${html}</main>` + UI.footer()) + UI.protoTools();
     const h = document.querySelector('h1'); document.title = 'Sunday Lunch' + (route === 'home' || !h ? '' : ' · ' + h.textContent.trim());
     drawCharts();
   }
 
   /* ---------- charts (Chart.js) ---------- */
+  // Chart.js loads only when a page has a chart (Massy pages), which keeps it off every other page (issue I2)
+  let chartLoading = false;
+  function loadChartJs() {
+    if (chartLoading) return; chartLoading = true;
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    s.onload = drawCharts; s.onerror = () => { chartLoading = false; }; document.head.appendChild(s);
+  }
   function drawCharts() {
     while (charts.length) charts.pop().destroy();
-    if (typeof Chart === 'undefined') return;
+    if (!document.querySelector('canvas[id^="chart-"]')) return;
+    if (typeof Chart === 'undefined') return loadChartJs();
     Chart.defaults.font.family = 'Delius, Nunito, sans-serif'; Chart.defaults.color = '#66665E';
     const c1 = document.getElementById('chart-demand');
     if (c1) { const r = AdminViews.rangeOf('demand'), rows = R.ingredientDemand(Store.db, r.from, r.to);
@@ -136,6 +148,22 @@ const App = (() => {
       'switch-creator': () => { UI.modal(`<h2>Ready to share your Sunday special?</h2><p class="small">Your account will become a Content creator account. Your profile, unit preference and saved recipes won’t change.</p><p class="tiny muted">Uploads are reviewed before publication. A verified badge is earned after 5 published recipes and 25 community saves.</p><div class="actions"><button class="btn btn-white" data-close>Stay a home cook</button><button class="btn btn-primary" id="do-switch">Confirm creator account</button></div>`);
         document.getElementById('do-switch').onclick = () => { Store.switchToCreator(u.user_id); UI.closeModal(); location.hash = '#creator'; UI.toast('Welcome to the Creator kitchen', 'Share your first recipe when you’re ready.'); }; },
       'contact-topic': () => PublicViews.setContactTopic(d.topic),
+      // carousel
+      'car-go': () => Carousel.go(Number(d.n)), 'car-prev': () => Carousel.step(-1), 'car-next': () => Carousel.step(1), 'car-pause': () => Carousel.togglePause(),
+      // families
+      'fam-leave': () => { UI.modal(`<h2>Leave your family?</h2><p class="small">You will stop seeing family recipes from your family and its connected families. Recipes you shared stay with the family.</p><div class="actions"><button class="btn btn-danger" id="do-leave">Leave family</button><button class="btn btn-white" data-close>Stay</button></div>`);
+        document.getElementById('do-leave').onclick = () => { const r = Store.leaveFamily(u.user_id); UI.closeModal(); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast('You left the family', 'You can join or start a family at any time.'); }; },
+      'fam-remove': () => { const m = db.users.find(x => x.user_id === d.id);
+        UI.modal(`<h2>Remove ${esc(m.full_name)}?</h2><p class="small">They will stop seeing your family’s recipes and those of connected families.</p><div class="actions"><button class="btn btn-danger" id="do-rm">Remove member</button><button class="btn btn-white" data-close>Cancel</button></div>`);
+        document.getElementById('do-rm').onclick = () => { const r = Store.removeMember(u.user_id, d.id); UI.closeModal(); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast(esc(m.full_name) + ' removed', ''); }; },
+      'fam-owner': () => { const r = Store.makeOwner(u.user_id, d.id); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast(esc(r.member.full_name) + ' now owns the family', 'They can add connections and remove members.'); },
+      'fam-accept': () => { const r = Store.respondConnection(u.user_id, d.id, true); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast('Families connected', 'You and the ' + esc(r.other.name) + ' can now see each other’s family recipes.'); },
+      'fam-decline': () => { const r = Store.respondConnection(u.user_id, d.id, false); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast('Request declined', 'No recipes were shared.'); },
+      'fam-disconnect': () => { const o = db.families.find(f => f.family_id === d.id);
+        UI.modal(`<h2>Disconnect from the ${esc(o.name)}?</h2><p class="small">Both families stop seeing each other’s family recipes straight away.</p><div class="actions"><button class="btn btn-danger" id="do-dc">Disconnect</button><button class="btn btn-white" data-close>Cancel</button></div>`);
+        document.getElementById('do-dc').onclick = () => { Store.disconnect(u.user_id, d.id); UI.closeModal(); rerender(); UI.toast('Families disconnected', ''); }; },
+      'fam-copy': () => { try { navigator.clipboard.writeText(d.code); } catch (err) { } UI.toast('Family code copied', 'Share ' + esc(d.code) + ' only with people you trust.'); },
+      'vis-set': () => { const f = CreatorViews.current(); f.visibility = d.v; rerender(); },
       // creator
       'kitchen-filter': () => { CreatorViews.setTableFilter(d.k); rerender(); },
       'return-view': () => CreatorViews.returnView(d.id), compose: () => CreatorViews.compose(), thread: () => CreatorViews.thread(d.id),
@@ -183,7 +211,7 @@ const App = (() => {
     if (H[a]) H[a]();
   }
   function browse(f) { Search.mode = 'dish'; Search.dish = ''; Search.sort = 'saves'; Search.filters = { maxTime: '', vegetarian: false, dairyFree: false, glutenFree: false, occasion: '', category: '', ...f }; Search.draft = { ...Search.filters }; Search.notice = null; if (location.hash === '#search') rerender(); else location.hash = '#search'; }
-  function formValues(kind) { const f = document.querySelector(`[data-form="${kind}"]`); if (!f) return {}; const fd = new FormData(f); const o = {}; fd.forEach((v, k) => { o[k] = v; }); if (kind === 'register') o.consent = !!fd.get('consent'); delete o.password; return o; }
+  function formValues(kind) { const f = document.querySelector(`[data-form="${kind}"]`); if (!f) return {}; const fd = new FormData(f); const o = {}; fd.forEach((v, k) => { o[k] = v; }); if (kind === 'register') o.consent = !!fd.get('consent'); delete o.password; delete o.confirm_password; return o; }
   function formProfile() { const f = document.querySelector('[data-form="profile"]'); if (!f) return {}; const fd = new FormData(f); return { full_name: fd.get('full_name'), email: fd.get('email'), bio: fd.get('bio') }; }
 
   /* ---------- typing ---------- */
@@ -253,7 +281,7 @@ const App = (() => {
       location.hash = back && back !== '#login' ? back : UI.homeFor(r.user.role); UI.toast('Welcome back, ' + esc(UI.first(r.user.full_name)), 'Your saved recipes are waiting for you.');
     }
     if (kind === 'register') {
-      const st = PublicViews.auth(), v = { full_name: fd.get('full_name'), email: fd.get('email'), password: fd.get('password'), role: st.values.role || 'home_cook', unit_preference: st.values.unit_preference || 'metric', consent: !!fd.get('consent') };
+      const st = PublicViews.auth(), v = { full_name: fd.get('full_name'), email: fd.get('email'), password: fd.get('password'), role: st.values.role || 'home_cook', unit_preference: st.values.unit_preference || 'metric', consent: !!fd.get('consent'), confirm_password: fd.get('confirm_password') };
       const r = Store.register(v);
       if (!r.ok) { PublicViews.setAuth({ values: { ...v, password: '' }, errors: r.errors }); return rerender(); }
       PublicViews.setAuth({ values: {}, errors: {} }); location.hash = UI.homeFor(r.user.role); UI.toast('Welcome to the table, ' + esc(UI.first(r.user.full_name)), `Account type: ${UI.roleLabel[r.user.role]} · Units: ${r.user.unit_preference === 'metric' ? 'Metric' : 'Imperial'} · Consent accepted`);
@@ -266,8 +294,16 @@ const App = (() => {
     if (kind === 'upload') {
       const f = CreatorViews.current(), r = Store.saveRecipe(u.user_id, f, f.id);
       if (!r.ok) { f.errors = r.errors; rerender(); setTimeout(() => { const x = document.getElementById('form-errors'); if (x) x.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 30); return; }
-      CreatorViews.reset(); location.hash = '#creator'; setTimeout(() => CreatorViews.submitted(r.recipe), 60);
+      CreatorViews.reset(); location.hash = r.recipe.status === 'Family' && u.role === 'home_cook' ? '#family' : '#creator'; setTimeout(() => CreatorViews.submitted(r.recipe), 60);
     }
+    if (kind === 'fam-create') { const r = Store.createFamily(u.user_id, fd.get('name')); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast('Your family is set up', 'Share the family code ' + esc(r.family.invite_code) + ' with the people in your household.'); }
+    if (kind === 'fam-join') { const r = Store.joinFamily(u.user_id, fd.get('code')); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast('Welcome to the ' + esc(r.family.name), 'Family recipes now appear on your Family table.'); }
+    if (kind === 'fam-connect') { const r = Store.requestConnection(u.user_id, fd.get('code')); if (!r.ok) return UI.toast(esc(r.message), '', 'err'); rerender(); UI.toast('Connection request sent', 'Recipes are shared once the owner of the ' + esc(r.other.name) + ' accepts.'); }
+    if (kind === 'staff') { const r = Store.createStaffAccount(u.user_id, { full_name: fd.get('full_name'), email: fd.get('email'), role: fd.get('role') });
+      AdminViews.set({ staffErr: r.ok ? {} : r.errors, staffVals: r.ok ? {} : { full_name: fd.get('full_name'), email: fd.get('email'), role: fd.get('role') } }); rerender();
+      if (r.ok) UI.toast('Account created for ' + esc(r.user.full_name), 'Temporary password: password. They must change it when they first sign in.'); }
+    if (kind === 'change-password') { const r = Store.changePassword(u.user_id, fd.get('current'), fd.get('next'), fd.get('confirm'));
+      if (!r.ok) { PublicViews.setPwErrors(r.errors); return rerender(); } PublicViews.setPwErrors({}); location.hash = UI.homeFor(u.role); UI.toast('Password updated', 'Use your new password next time you sign in.'); }
     if (kind === 'contact') {
       const missing = ['name', 'email', 'subject', 'message'].filter(k => !String(fd.get(k) || '').trim());
       if (missing.length) { document.getElementById('contact-err').textContent = 'Please complete: ' + missing.join(', ') + '.'; return; }
@@ -280,6 +316,7 @@ const App = (() => {
     document.addEventListener('click', onClick); document.addEventListener('keydown', onKeydown); document.addEventListener('input', onInput);
     document.addEventListener('change', onChange); document.addEventListener('submit', onSubmit); window.addEventListener('hashchange', () => render(false));
     render();
+    Carousel.start();
   }
   return { start, render, rerender };
 })();

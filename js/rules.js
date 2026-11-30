@@ -219,22 +219,61 @@ function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
 function canPublish(flags) { return (flags || []).every(f => f.resolvable && f.resolved); }
 function canReturn(reason) { return !!(reason && reason.trim().length >= 10); }
 
-/* ---------- Recipe status workflow (3 statuses, 5 transitions) ---------- */
+/* ---------- Recipe status workflow (4 statuses, 10 transitions) ---------- */
 const TRANSITIONS = [
   { from: null, to: 'Submitted', by: 'creator', action: 'Submit for review' },
   { from: 'Submitted', to: 'Published', by: 'admin', action: 'Publish recipe' },
   { from: 'Submitted', to: 'Returned', by: 'admin', action: 'Return recipe with a reason' },
   { from: 'Returned', to: 'Submitted', by: 'creator', action: 'Resubmit for review' },
-  { from: 'Published', to: 'Submitted', by: 'creator', action: 'Edit a published recipe' }
+  { from: 'Published', to: 'Submitted', by: 'creator', action: 'Edit a published recipe' },
+  // Family privacy (Final Project): family recipes are shared without the moderation queue
+  { from: null, to: 'Family', by: 'creator', action: 'Share with family' },
+  { from: 'Family', to: 'Family', by: 'creator', action: 'Edit a family recipe' },
+  { from: 'Family', to: 'Submitted', by: 'creator', action: 'Make a family recipe public (sent for review)' },
+  { from: 'Returned', to: 'Family', by: 'creator', action: 'Keep a returned recipe within the family' },
+  { from: 'Published', to: 'Family', by: 'creator', action: 'Move a public recipe back to family only' }
 ];
 function canTransition(from, to, by) { return TRANSITIONS.some(t => t.from === from && t.to === to && t.by === by); }
+
+
+/* ---------- Family privacy (Final Project) ----------
+   A family is one household unit. Families can connect to each other, and a connection is direct only:
+   if A connects to B and B connects to C, A does not see C's recipes. */
+function connectedFamilyIds(db, familyId) {
+  if (!familyId) return [];
+  const links = (db.family_links || []).filter(l => l.family_a === familyId || l.family_b === familyId).map(l => l.family_a === familyId ? l.family_b : l.family_a);
+  return [familyId, ...links];
+}
+function canViewRecipe(db, user, r) {
+  if (!r) return false;
+  if (r.status === 'Published') return true;
+  if (!user) return false;
+  if (user.user_id === r.creator_id) return true;
+  if (r.status === 'Family') return !!user.family_id && connectedFamilyIds(db, user.family_id).includes(r.family_id);
+  return user.role === 'admin'; // Submitted and Returned recipes: creator and administrator only
+}
+function familyRecipesFor(db, user) {
+  if (!user || !user.family_id) return [];
+  const ids = connectedFamilyIds(db, user.family_id);
+  return db.recipes.filter(r => r.status === 'Family' && ids.includes(r.family_id));
+}
+// Automatic checks still run on family recipes. An undeclared allergen blocks sharing until the creator declares it.
+function familyBlocks(flags) { return (flags || []).filter(f => f.code === 'ALLERGEN_UNDECLARED'); }
+// Passwords: at least 8 characters including a number, and never the temporary default
+const DEFAULT_STAFF_PASSWORD = 'password';
+function passwordProblem(pw) {
+  if (pw && pw.toLowerCase() === DEFAULT_STAFF_PASSWORD) return 'Choose a password other than the temporary one.';
+  if (!pw || pw.length < 8 || !/\d/.test(pw)) return 'Use at least 8 characters, including a number.';
+  return null;
+}
+function canCreateStaff(actor, role) { return !!actor && actor.role === 'admin' && ['admin', 'massy'].includes(role); }
 
 /* ---------- FR12 Creator verification ---------- */
 function creatorTotals(db, creatorId) {
   const mine = db.recipes.filter(r => r.creator_id === creatorId);
   const pub = mine.filter(r => r.status === 'Published');
   return { published: pub.length, submitted: mine.filter(r => r.status === 'Submitted').length, returned: mine.filter(r => r.status === 'Returned').length,
-    total: mine.length, saves: pub.reduce((s, r) => s + r.save_count, 0) };
+    family: mine.filter(r => r.status === 'Family').length, total: mine.length, saves: pub.reduce((s, r) => s + r.save_count, 0) };
 }
 function isEligible(t) { return t.published >= RULES.BADGE_MIN_RECIPES && t.saves >= RULES.BADGE_MIN_SAVES; }
 function eligibleCreators(db) {
@@ -273,7 +312,7 @@ function seasonalDemand(db, from, to) {
 }
 function moderationSummary(db, from, to) {
   // Submissions received in the period, grouped by their current outcome
-  const received = db.recipes.filter(r => inRange(r.submitted_at, from, to));
+  const received = db.recipes.filter(r => r.status !== 'Family' && inRange(r.submitted_at, from, to)); // family recipes never enter moderation
   const by = s => received.filter(r => r.status === s);
   const log = db.moderation_log.filter(l => inRange(l.decided_at, from, to));
   const reasons = {}; log.filter(l => l.decision === 'Returned').forEach(l => { reasons[l.reason_category || 'Other'] = (reasons[l.reason_category || 'Other'] || 0) + 1; });
@@ -287,7 +326,7 @@ function moderationSummary(db, from, to) {
 function creatorActivity(db, from, to) {
   return db.users.filter(u => u.role === 'creator').map(u => {
     const t = creatorTotals(db, u.user_id);
-    return { user: u, ...t, newSubmissions: db.recipes.filter(r => r.creator_id === u.user_id && inRange(r.submitted_at, from, to)).length, eligible: isEligible(t), verified: u.is_verified };
+    return { user: u, ...t, newSubmissions: db.recipes.filter(r => r.creator_id === u.user_id && r.status !== 'Family' && inRange(r.submitted_at, from, to)).length, eligible: isEligible(t), verified: u.is_verified };
   }).sort((a, b) => b.published - a.published || b.saves - a.saves);
 }
 
@@ -295,6 +334,7 @@ const SundayRules = {
   RULES, ALLERGENS, allergenLabel, SORTS, normalizeTerm, editDistance, localizeTerm, canAddIngredient, totalTime, recipeIngredients, containsAllergen, isVegetarian,
   scoreRecipe, searchByIngredients, searchByDishName, passesFilters, convertQuantity, formatQty, seasonalFeature, parseDate, daysBetween, inWindow,
   validateRecipe, moderationFlags, canPublish, canReturn, TRANSITIONS, canTransition, creatorTotals, isEligible, eligibleCreators,
-  ingredientDemand, unmatchedSearches, seasonalDemand, moderationSummary, creatorActivity, weekStart, inRange
+  ingredientDemand, unmatchedSearches, seasonalDemand, moderationSummary, creatorActivity, weekStart, inRange,
+  connectedFamilyIds, canViewRecipe, familyRecipesFor, familyBlocks, DEFAULT_STAFF_PASSWORD, passwordProblem, canCreateStaff
 };
 if (typeof module !== 'undefined') module.exports = SundayRules;

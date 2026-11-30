@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sunday Lunch</title>
-  <meta name="description" content="Sunday Lunch: a recipe sharing web application for home cooks in Trinidad and Tobago. 2nd Solution Prototype.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Delius&family=Donegal+One&display=swap" rel="stylesheet">
+  <meta name="description" content="Sunday Lunch: a recipe sharing web application for home cooks in Trinidad and Tobago. Final Solution Prototype.">
+  <!-- Fonts are served with the site (fonts folder) instead of Google Fonts, which removes two outside connections (issue I2) -->
+  <link rel="preload" href="fonts/delius-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <!-- Chart.js is loaded by app.js only on pages that draw a chart -->
   <!-- Order matters: rules and data first, then the store, then the screens, then the router -->
   <script src="js/rules.js" defer></script>
   <script src="js/data.js" defer></script>
