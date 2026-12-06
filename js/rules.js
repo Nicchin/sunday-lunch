@@ -10,7 +10,7 @@ const RULES = {
   SEASONAL_WINDOW_DAYS: 21,     // FR7: fallback window when no banner is set
   SEASONAL_FEATURE_COUNT: 3,    // FR7: three most saved recipes for the occasion
   BADGE_MIN_RECIPES: 5,         // FR12
-  BADGE_MIN_SAVES: 25,          // FR12
+  BADGE_MIN_SAVES: 20,          // FR12
   MAX_IMAGE_BYTES: 2 * 1024 * 1024, // EX02
   TOP_INGREDIENTS: 10           // FR13
 };
